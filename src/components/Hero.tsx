@@ -15,13 +15,13 @@ export const Hero: React.FC = () => {
     <div id="top" className="h-screen w-full bg-black p-3 md:p-4 font-inter select-none">
       {/* Inner Liquid-Glass Container */}
       <div className="w-full h-full rounded-2xl flex flex-col overflow-hidden relative bg-black border border-white/10 shadow-2xl">
-        {/* Background Video */}
-        <video
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260717_120352_eb988725-1351-43b3-8095-16e4a1005e3d.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
+        {/* Background Visual: Tanishk in Aerospace & ML Lab */}
+        <img
+          src="./assets/images/tanishk_hero_graded.webp"
+          alt="Tanishk Sharma in Aerospace & ML Laboratory"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = './assets/images/tanishk_hero_graded.jpg';
+          }}
           className="absolute inset-0 w-full h-full object-cover anim-fade pointer-events-none"
           style={{ animationDelay: '0.2s' }}
         />

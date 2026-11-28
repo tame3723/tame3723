@@ -12,12 +12,11 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const fullPortfolioEl = document.getElementById('full-portfolio');
-      if (fullPortfolioEl) {
-        const rect = fullPortfolioEl.getBoundingClientRect();
-        setScrolled(rect.top <= 120);
+      // Show navbar if scrolled past the initial hero or in any sub-page
+      if (window.scrollY > 160) {
+        setScrolled(true);
       } else {
-        setScrolled(window.scrollY > 80);
+        setScrolled(false);
       }
     };
 
@@ -29,13 +28,24 @@ export const Navbar: React.FC = () => {
   const showNavbar = !isHome || scrolled;
 
   const navLinks = [
-    { label: 'WORK', href: '#/#work' },
-    { label: 'EXPERIENCE', href: '#/#experience' },
-    { label: 'ABOUT', href: '#/#about' },
-    { label: 'SKILLS', href: '#/#skills' },
-    { label: 'EDUCATION', href: '#/#education' },
-    { label: 'CONTACT', href: '#/#contact' },
+    { label: 'WORK', id: 'work', href: '#/#work' },
+    { label: 'EXPERIENCE', id: 'experience', href: '#/#experience' },
+    { label: 'ABOUT', id: 'about', href: '#/#about' },
+    { label: 'SKILLS', id: 'skills', href: '#/#skills' },
+    { label: 'EDUCATION', id: 'education', href: '#/#education' },
+    { label: 'CONTACT', id: 'contact', href: '#/#contact' },
   ];
+
+  const handleNavClick = (id: string, e: React.MouseEvent) => {
+    if (isHome) {
+      e.preventDefault();
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+      setMobileMenuOpen(false);
+    }
+  };
 
   return (
     <header
@@ -49,11 +59,17 @@ export const Navbar: React.FC = () => {
         {/* Monogram & Recruiter Status Pill */}
         <div className="flex items-center gap-3">
           <a
-            href="#/#top"
-            className="font-mono font-bold text-sm tracking-wider text-content-primary hover:text-cyan transition-colors flex items-center gap-1.5"
+            href="#/"
+            onClick={(e) => {
+              if (isHome) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            className="font-mono font-bold text-sm tracking-wider text-content-primary hover:text-cyan transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <span>TS</span>
-            <span className="text-content-faint">/</span>
+            <span className="text-cyan">/</span>
           </a>
 
           <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-semibold">
@@ -68,7 +84,8 @@ export const Navbar: React.FC = () => {
             <a
               key={item.label}
               href={item.href}
-              className="text-xs font-mono tracking-wider text-content-secondary hover:text-content-primary transition-colors"
+              onClick={(e) => handleNavClick(item.id, e)}
+              className="text-xs font-mono tracking-wider text-content-secondary hover:text-cyan transition-colors cursor-pointer"
             >
               {item.label}
             </a>
@@ -109,7 +126,7 @@ export const Navbar: React.FC = () => {
         {/* Mobile Toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-content-secondary hover:text-content-primary p-1"
+          className="md:hidden text-content-secondary hover:text-content-primary p-1 cursor-pointer"
           aria-label="Toggle Navigation Menu"
         >
           {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -123,8 +140,8 @@ export const Navbar: React.FC = () => {
             <a
               key={item.label}
               href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-content-secondary hover:text-content-primary py-1.5 transition-colors"
+              onClick={(e) => handleNavClick(item.id, e)}
+              className="block text-content-secondary hover:text-cyan py-1.5 transition-colors cursor-pointer"
             >
               {item.label}
             </a>

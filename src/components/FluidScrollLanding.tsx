@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { contactInfo } from '../data/skills';
 
-// 10 Curated Project Gallery Items mapped to the provided Higgs/CloudFront image assets
+// 11 Curated Project Gallery Items mapped to production assets & live links
 interface GalleryItem {
   id: string;
   title: string;
@@ -10,46 +10,48 @@ interface GalleryItem {
   tags: string;
   imageUrl: string;
   projectLink?: string;
+  externalLink?: string;
 }
 
 const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'viveka',
     title: 'VIVEKA · Himalayan Decision Intelligence',
-    category: 'Dual-System Platform (PWA & Shodh)',
-    tags: 'React 18 · PWA · Speech Engine · Supabase · Multi-LLM',
+    category: 'Dual-System Platform (PWA & Shodh Portal)',
+    tags: 'React 18 · PWA · Speech Engine · Supabase · Multi-LLM · Offline Cache',
     imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&h=2400&q=85',
     projectLink: '#/project/viveka',
+    externalLink: 'https://viveka-khaki.vercel.app',
   },
   {
     id: 'edupredict-ai',
     title: 'EduPredict AI · Academic Forecaster',
     category: 'Predictive ML Platform',
-    tags: 'Python · XGBoost · CatBoost · LightGBM',
+    tags: 'Python · XGBoost · CatBoost · LightGBM · FastAPI',
     imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&h=2400&q=85',
     projectLink: '#/project/edupredict-ai',
   },
   {
     id: 'algo-analyzer',
     title: 'Algorithm Performance Suite',
-    category: 'Computational Profiling',
-    tags: 'JavaScript · Data Structures · Big-O',
+    category: 'Computational Profiling & Big-O Benchmarks',
+    tags: 'JavaScript · Data Structures · Big-O · Empirical Metrics',
     imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&h=2400&q=85',
     projectLink: '#/project/algorithm-performance-analyzer',
   },
   {
     id: 'uudms',
-    title: 'UUDMS · State Power Utility',
-    category: 'Enterprise Infrastructure',
-    tags: 'SQL · Database Architecture · RTDAS · RBAC',
+    title: 'UUDMS · State Power Utility Platform',
+    category: 'Enterprise Infrastructure (UPCL)',
+    tags: 'SQL · Database Architecture · RTDAS Telemetry · RBAC Security',
     imageUrl: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&h=2400&q=85',
     projectLink: '#/project/uudms',
   },
   {
     id: 'graph-coloring',
     title: 'Graph Coloring Laboratory',
-    category: 'Discrete Heuristic Visualizer',
-    tags: 'React · TypeScript · D3.js · Topology',
+    category: 'Discrete Heuristic & Register Allocation',
+    tags: 'React · TypeScript · D3.js · Heuristics · Topology',
     imageUrl: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1600&h=2400&q=85',
     projectLink: '#/project/graph-coloring-lab',
   },
@@ -57,7 +59,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: 'techsphere-analytics',
     title: 'TechSphere Analytics · 1.34M Postings',
     category: 'Large-Scale NLP Intelligence',
-    tags: 'Python · Pandas · NLP · Entity Extraction',
+    tags: 'Python · Pandas · NLP · Entity Extraction · Market Trends',
     imageUrl: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1600&h=2400&q=85',
     projectLink: '#/project/techsphere-analytics',
   },
@@ -65,47 +67,51 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: 'safe-drive-tech',
     title: 'Safe Drive Tech · Intelligent Safety',
     category: 'Embedded Telemetry & ML',
-    tags: 'Sensor Pipelines · Anomaly Detection · C++',
+    tags: 'Sensor Pipelines · Anomaly Detection · C++ · Edge Computing',
     imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&h=2400&q=85',
+    projectLink: '#/project/safe-drive-tech',
   },
   {
     id: 'groundwater-ml',
     title: 'Groundwater Data Imputation',
     category: 'Hydro-Informatics ML Research',
-    tags: 'Spatial Imputation · Time-Series · Chao Phraya Basin',
+    tags: 'Spatial Imputation · Time-Series · Chao Phraya Basin · Kriging',
     imageUrl: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1600&h=2400&q=85',
+    projectLink: '#/project/groundwater-ml',
   },
   {
     id: 'kaggle-python',
     title: 'Vectorized Analytics Pipelines',
     category: 'Certified Python Specialist',
-    tags: 'NumPy · Pandas · Vectorization · Kaggle',
+    tags: 'NumPy · Pandas · Vectorization · Algorithmic Complexity',
     imageUrl: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=1600&h=2400&q=85',
   },
   {
     id: 'kaggle-ml',
     title: 'Machine Learning Ensembles',
     category: 'ML Foundations & Evaluation',
-    tags: 'Cross-Validation · Hyperparameter Tuning · Kaggle',
+    tags: 'Cross-Validation · Hyperparameter Tuning · Kaggle Certified',
     imageUrl: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1600&h=2400&q=85',
   },
   {
     id: 'sih-tourism',
     title: 'Smart Digital Platform · SIH',
-    category: 'Eco & Cultural Discovery',
+    category: 'Eco & Cultural Discovery Platform',
     tags: 'Geospatial Analytics · React · Cloud Architecture',
     imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&h=2400&q=85',
   },
 ];
 
-const CODING_SYMBOLS = ['∞', '{}', '[]', '//', '<>', '&&'];
+const CODING_SYMBOLS = ['∞', '{}', '[]', '//', '<>', '&&', '∇', '∑', 'λ'];
 
 export const FluidScrollLanding: React.FC = () => {
   const spacerRef = useRef<HTMLDivElement>(null);
   const fixedContainerRef = useRef<HTMLDivElement>(null);
-  const videoContainerRef = useRef<HTMLDivElement>(null);
-  const leftVideoRef = useRef<HTMLVideoElement>(null);
-  const rightVideoRef = useRef<HTMLVideoElement>(null);
+  const heroContainerRef = useRef<HTMLDivElement>(null);
+  const leftPanelRef = useRef<HTMLDivElement>(null);
+  const rightPanelRef = useRef<HTMLDivElement>(null);
+  const leftImgRef = useRef<HTMLImageElement>(null);
+  const rightImgRef = useRef<HTMLImageElement>(null);
   const blackPanelRef = useRef<HTMLDivElement>(null);
   const galleryInnerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -119,6 +125,7 @@ export const FluidScrollLanding: React.FC = () => {
 
   const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
   const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [activeZone, setActiveZone] = useState<'left' | 'center' | 'right'>('center');
 
   // Smooth mouse coordinates, interaction states, and RAF state
   const mouseTargetRef = useRef({ x: 0, y: 0 });
@@ -129,11 +136,11 @@ export const FluidScrollLanding: React.FC = () => {
   const lastSymbolUpdateRef = useRef(0);
 
   useEffect(() => {
-    // Detect touch
+    // Detect touch device
     const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     setIsTouchDevice(hasTouch);
 
-    // Track mouse with interactive element detection (1.6x scale on hover)
+    // Track mouse with interactive element detection
     const handleMouseMove = (e: MouseEvent) => {
       mouseTargetRef.current = { x: e.clientX, y: e.clientY };
       setMousePos({ x: e.clientX, y: e.clientY });
@@ -146,7 +153,7 @@ export const FluidScrollLanding: React.FC = () => {
         cursorRingRef.current.style.transitionDuration = '180ms';
         if (isInteractive) {
           cursorRingRef.current.style.transform = isMouseDownRef.current ? 'scale(1.35)' : 'scale(1.6)';
-          cursorRingRef.current.style.borderColor = 'rgba(255, 255, 255, 1)';
+          cursorRingRef.current.style.borderColor = 'rgba(6, 182, 212, 1)';
           cursorRingRef.current.style.opacity = '1';
           cursorDotRef.current.style.opacity = '1';
         } else {
@@ -156,9 +163,21 @@ export const FluidScrollLanding: React.FC = () => {
           cursorDotRef.current.style.opacity = '0.85';
         }
       }
+
+      // Determine hero split zone (desktop only)
+      if (!hasTouch) {
+        const W = window.innerWidth;
+        if (e.clientX < W * 0.44) {
+          setActiveZone('left');
+        } else if (e.clientX > W * 0.56) {
+          setActiveZone('right');
+        } else {
+          setActiveZone('center');
+        }
+      }
     };
 
-    // Mousedown animation (scale to 0.85x over 120ms)
+    // Mousedown animation
     const handleMouseDown = () => {
       isMouseDownRef.current = true;
       if (cursorRingRef.current) {
@@ -167,7 +186,7 @@ export const FluidScrollLanding: React.FC = () => {
       }
     };
 
-    // Mouseup animation (returns to 1x / 1.6x over 120ms)
+    // Mouseup animation
     const handleMouseUp = () => {
       isMouseDownRef.current = false;
       if (cursorRingRef.current) {
@@ -180,14 +199,14 @@ export const FluidScrollLanding: React.FC = () => {
     window.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mouseup', handleMouseUp);
 
-    // Calculate dynamic spacer height
+    // Calculate dynamic spacer height: calibrated for fluid traversal
     const updateSpacerHeight = () => {
       if (!spacerRef.current || !galleryInnerRef.current) return;
       const vh = window.innerHeight;
-      const wrapHeight = galleryInnerRef.current.scrollHeight || (vh * 3.5);
+      const wrapHeight = galleryInnerRef.current.scrollHeight || (vh * 3);
       const maxScroll = Math.max(0, wrapHeight - vh);
-      // Formula: vh (hero phase) + maxScroll (gallery phase) + 2*vh (outro phase)
-      const totalHeight = vh + maxScroll + (2 * vh);
+      // Hero phase (vh) + Gallery phase (maxScroll) + Outro phase (1.6 * vh)
+      const totalHeight = vh + maxScroll + (1.6 * vh);
       spacerRef.current.style.height = `${totalHeight}px`;
     };
 
@@ -200,13 +219,13 @@ export const FluidScrollLanding: React.FC = () => {
     const render = () => {
       const vh = window.innerHeight;
       const targetScrollY = window.scrollY || 0;
-      // Global liquid scroll lerp (factor 0.12)
-      scrollYLerpRef.current += (targetScrollY - scrollYLerpRef.current) * 0.12;
+      // Fluid liquid scroll lerp
+      scrollYLerpRef.current += (targetScrollY - scrollYLerpRef.current) * 0.14;
       const scrollY = Math.abs(targetScrollY - scrollYLerpRef.current) < 0.1 ? targetScrollY : scrollYLerpRef.current;
 
-      const wrapHeight = galleryInnerRef.current?.scrollHeight || (vh * 3.5);
+      const wrapHeight = galleryInnerRef.current?.scrollHeight || (vh * 3);
       const maxScroll = Math.max(0, wrapHeight - vh);
-      const totalHeight = vh + maxScroll + (2 * vh);
+      const totalHeight = vh + maxScroll + (1.6 * vh);
 
       if (scrollY >= totalHeight) {
         if (fixedContainerRef.current) {
@@ -220,9 +239,9 @@ export const FluidScrollLanding: React.FC = () => {
         }
       }
 
-      // Lerp mouse cursor (factor 0.18 per frame)
-      mouseLerpRef.current.x += (mouseTargetRef.current.x - mouseLerpRef.current.x) * 0.18;
-      mouseLerpRef.current.y += (mouseTargetRef.current.y - mouseLerpRef.current.y) * 0.18;
+      // Lerp mouse cursor
+      mouseLerpRef.current.x += (mouseTargetRef.current.x - mouseLerpRef.current.x) * 0.2;
+      mouseLerpRef.current.y += (mouseTargetRef.current.y - mouseLerpRef.current.y) * 0.2;
 
       if (cursorRef.current && !hasTouch) {
         cursorRef.current.style.transform = `translate3d(${mouseLerpRef.current.x}px, ${mouseLerpRef.current.y}px, 0) translate(-50%, -50%)`;
@@ -230,10 +249,10 @@ export const FluidScrollLanding: React.FC = () => {
 
       // ─── SECTION 1: HERO PHASE (0 <= scrollY <= vh) ───
       if (scrollY <= vh) {
-        // Video visible
-        if (videoContainerRef.current) {
-          videoContainerRef.current.style.display = 'block';
-          videoContainerRef.current.style.opacity = '1';
+        // Hero visible
+        if (heroContainerRef.current) {
+          heroContainerRef.current.style.display = 'block';
+          heroContainerRef.current.style.opacity = '1';
         }
 
         // Black panel slides up from 100vh to 0vh
@@ -250,26 +269,41 @@ export const FluidScrollLanding: React.FC = () => {
         if (whiteOverlayRef.current) whiteOverlayRef.current.style.opacity = '0';
         if (outroBuyRef.current) outroBuyRef.current.style.transform = 'scale(0)';
         if (footerRef.current) footerRef.current.style.opacity = '0';
+
+        // Interactive Parallax Scrub on Hero Panels
+        if (!hasTouch) {
+          const W = window.innerWidth;
+          const H = window.innerHeight;
+          const normX = (mouseTargetRef.current.x / W - 0.5) * 2; // -1 to 1
+          const normY = (mouseTargetRef.current.y / H - 0.5) * 2; // -1 to 1
+
+          if (leftImgRef.current) {
+            leftImgRef.current.style.transform = `translate3d(${normX * 8}px, ${normY * 6}px, 0) scale(1.04)`;
+          }
+          if (rightImgRef.current) {
+            rightImgRef.current.style.transform = `translate3d(${normX * -8}px, ${normY * 6}px, 0) scale(1.04)`;
+          }
+        }
       }
       // ─── SECTION 2: GALLERY PHASE (vh < scrollY <= vh + maxScroll) ───
       else if (scrollY > vh && scrollY <= vh + maxScroll) {
-        // Black panel fully covers screen
+        // Black panel covers screen
         if (blackPanelRef.current) {
           blackPanelRef.current.style.transform = `translate3d(0, 0, 0)`;
         }
 
-        // Hide background video to optimize GPU & battery
-        if (videoContainerRef.current) {
-          videoContainerRef.current.style.display = 'none';
+        // Hide hero to optimize GPU
+        if (heroContainerRef.current) {
+          heroContainerRef.current.style.display = 'none';
         }
 
-        // Inner gallery wrapper translates up
+        // Inner gallery translates up
         const galleryY = -(scrollY - vh);
         if (galleryInnerRef.current) {
           galleryInnerRef.current.style.transform = `translate3d(0, ${galleryY}px, 0)`;
         }
 
-        // Card scaling algorithm: scale based on distance from viewport center
+        // Card scaling algorithm based on viewport center distance
         const centerY = vh / 2;
         cardRefs.current.forEach((card) => {
           if (!card) return;
@@ -277,7 +311,7 @@ export const FluidScrollLanding: React.FC = () => {
           const cardCenter = rect.top + rect.height / 2;
           const dist = Math.abs(cardCenter - centerY);
           const normalized = dist / (vh * 0.65);
-          const scale = Math.max(0.72, Math.min(1.0, 1.0 - (normalized * 0.28)));
+          const scale = Math.max(0.78, Math.min(1.0, 1.0 - (normalized * 0.22)));
           card.style.transform = `scale(${scale})`;
         });
 
@@ -300,58 +334,32 @@ export const FluidScrollLanding: React.FC = () => {
 
         // Outro progress from 0 to 1
         const outroScroll = scrollY - (vh + maxScroll);
-        const outroProgress = Math.max(0, Math.min(1, outroScroll / (1.5 * vh)));
+        const outroProgress = Math.max(0, Math.min(1, outroScroll / (1.2 * vh)));
 
         // White overlay and synchronized footer fade in
-        const overlayAlpha = Math.max(0, Math.min(1, (outroProgress - 0.15) / 0.6));
+        const overlayAlpha = Math.max(0, Math.min(1, (outroProgress - 0.12) / 0.65));
         if (whiteOverlayRef.current) {
           whiteOverlayRef.current.style.opacity = `${overlayAlpha}`;
         }
 
         // "view" button scales in
         if (outroBuyRef.current) {
-          const btnScale = Math.max(0, Math.min(1, (outroProgress - 0.25) / 0.5));
+          const btnScale = Math.max(0, Math.min(1, (outroProgress - 0.2) / 0.55));
           outroBuyRef.current.style.transform = `scale(${btnScale})`;
         }
 
-        // Footer fades in (synchronised with overlay fade, no additional delay)
+        // Footer fades in
         if (footerRef.current) {
           footerRef.current.style.opacity = `${overlayAlpha}`;
         }
       }
 
-      // Randomize coding symbol on scroll (throttled 80ms)
+      // Randomize mathematical / coding symbol on scroll (throttled 80ms)
       const now = performance.now();
       if (now - lastSymbolUpdateRef.current > 80 && circleSymbolRef.current) {
         lastSymbolUpdateRef.current = now;
         const randomSym = CODING_SYMBOLS[Math.floor(Math.random() * CODING_SYMBOLS.length)];
         circleSymbolRef.current.textContent = randomSym;
-      }
-
-      // Desktop Video Scrubbing with Dead-Zone
-      if (!hasTouch && scrollY <= vh) {
-        const W = window.innerWidth;
-        const x = mouseTargetRef.current.x;
-
-        // LEFT video scrub (0 to 0.45*W)
-        if (x < W * 0.45 && leftVideoRef.current && leftVideoRef.current.duration) {
-          const frac = Math.max(0, Math.min(1, x / (W * 0.45)));
-          leftVideoRef.current.currentTime = frac * leftVideoRef.current.duration;
-          leftVideoRef.current.style.opacity = '1';
-          if (rightVideoRef.current) rightVideoRef.current.style.opacity = '0.4';
-        }
-        // DEAD ZONE (0.45*W to 0.55*W)
-        else if (x >= W * 0.45 && x <= W * 0.55) {
-          if (leftVideoRef.current) leftVideoRef.current.style.opacity = '0.7';
-          if (rightVideoRef.current) rightVideoRef.current.style.opacity = '0.7';
-        }
-        // RIGHT video scrub (0.55*W to W)
-        else if (x > W * 0.55 && rightVideoRef.current && rightVideoRef.current.duration) {
-          const frac = Math.max(0, Math.min(1, (x - W * 0.55) / (W * 0.45)));
-          rightVideoRef.current.currentTime = frac * rightVideoRef.current.duration;
-          rightVideoRef.current.style.opacity = '1';
-          if (leftVideoRef.current) leftVideoRef.current.style.opacity = '0.4';
-        }
       }
 
       rafId = requestAnimationFrame(render);
@@ -368,11 +376,15 @@ export const FluidScrollLanding: React.FC = () => {
     };
   }, []);
 
-  const scrollToFullPortfolio = () => {
-    const el = document.getElementById('full-portfolio');
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const scrollToFullPortfolio = () => {
+    scrollToSection('work');
   };
 
   return (
@@ -381,9 +393,9 @@ export const FluidScrollLanding: React.FC = () => {
       <div
         id="scroll-spacer"
         ref={spacerRef}
-        className="relative bg-white select-none pointer-events-auto"
+        className="relative bg-black select-none pointer-events-auto"
         style={{
-          minHeight: '400vh',
+          minHeight: '350vh',
           WebkitFontSmoothing: 'antialiased',
           textRendering: 'optimizeLegibility',
         }}
@@ -403,12 +415,10 @@ export const FluidScrollLanding: React.FC = () => {
                 transition: 'opacity 200ms ease',
               }}
             >
-              {/* 16px outer ring with 1.5px border */}
               <div
                 ref={cursorRingRef}
                 className="w-4 h-4 rounded-full border-[1.5px] border-white/65 flex items-center justify-center will-change-transform transition-all duration-[180ms] ease-out"
               >
-                {/* 3px solid centre dot */}
                 <div
                   ref={cursorDotRef}
                   className="w-[3px] h-[3px] rounded-full bg-white opacity-85 transition-opacity duration-[180ms] ease-out"
@@ -418,42 +428,118 @@ export const FluidScrollLanding: React.FC = () => {
           )}
 
           {/* ══════════════════════════════════════════
-              1G & 1H. FULL-VIEWPORT VIDEO CONTAINER
+              1B. AUTHENTIC HERO CONTAINER (SPLIT SCREEN LAB)
               ══════════════════════════════════════════ */}
           <div
-            ref={videoContainerRef}
-            className="fixed inset-0 w-full h-full pointer-events-none overflow-hidden transition-opacity duration-300 z-0"
+            ref={heroContainerRef}
+            className="fixed inset-0 w-full h-full pointer-events-none overflow-hidden transition-opacity duration-300 z-0 bg-neutral-950"
           >
-            {/* LEFT VIDEO */}
-            <div className="absolute top-0 left-0 w-1/2 h-full overflow-hidden border-r border-white/10">
-              <video
-                ref={leftVideoRef}
-                src="https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260625_154433_532a85d3-dabf-4265-b8bd-19ac6af31842.mp4"
-                playsInline
-                muted
-                loop={isTouchDevice}
-                autoPlay={isTouchDevice}
-                preload="auto"
-                className="w-full h-full object-cover transition-opacity duration-300 opacity-90"
-              />
+            {/* DESKTOP SPLIT VIEW */}
+            <div className="hidden md:flex w-full h-full relative">
+              {/* LEFT HALF: COMPUTATIONAL AERODYNAMICS & CFD LAB */}
+              <div
+                ref={leftPanelRef}
+                className={`relative w-1/2 h-full overflow-hidden border-r border-cyan/20 transition-all duration-500 ${
+                  activeZone === 'left' ? 'opacity-100 brightness-105' : activeZone === 'right' ? 'opacity-70 brightness-90' : 'opacity-90'
+                }`}
+              >
+                <img
+                  ref={leftImgRef}
+                  src="./assets/images/tanishk_hero_left.webp"
+                  alt="Aerospace & Computational Fluid Dynamics Laboratory"
+                  className="w-full h-full object-cover object-center will-change-transform transition-transform duration-700 ease-out"
+                  onError={(e) => {
+                    // Fallback to JPG
+                    (e.target as HTMLImageElement).src = './assets/images/tanishk_hero_left.jpg';
+                  }}
+                />
+
+                {/* Subtle Technical Vignette & Scanlines */}
+                <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50 pointer-events-none" />
+
+                {/* Left Telemetry HUD Callouts */}
+                <div
+                  className={`absolute bottom-28 left-10 space-y-2 font-mono text-[11px] transition-all duration-300 ${
+                    activeZone === 'left' ? 'opacity-100 translate-x-0 text-cyan' : 'opacity-40 -translate-x-2 text-white/70'
+                  }`}
+                >
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-black/70 backdrop-blur-md border border-cyan/40">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan animate-pulse" />
+                    <span className="font-semibold tracking-wider">AEROSPACE DYNAMICS // CFD HEATMAPS</span>
+                  </div>
+                  <div className="text-[10px] text-white/60 tracking-wider">
+                    ORBITAL MECHANICS · 6-DOF FLIGHT TELEMETRY · AIRFOIL PRESSURE GRIDS
+                  </div>
+                </div>
+              </div>
+
+              {/* RIGHT HALF: TANISHK SHARMA SEATED AT MACHINE LEARNING CONSOLE */}
+              <div
+                ref={rightPanelRef}
+                className={`relative w-1/2 h-full overflow-hidden transition-all duration-500 ${
+                  activeZone === 'right' ? 'opacity-100 brightness-105' : activeZone === 'left' ? 'opacity-70 brightness-90' : 'opacity-90'
+                }`}
+              >
+                <img
+                  ref={rightImgRef}
+                  src="./assets/images/tanishk_hero_right.webp"
+                  alt="Tanishk Sharma at High-Performance Machine Learning Console"
+                  className="w-full h-full object-cover object-center will-change-transform transition-transform duration-700 ease-out"
+                  onError={(e) => {
+                    // Fallback to JPG
+                    (e.target as HTMLImageElement).src = './assets/images/tanishk_hero_right.jpg';
+                  }}
+                />
+
+                {/* Subtle Technical Vignette */}
+                <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/20 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50 pointer-events-none" />
+
+                {/* Right Telemetry HUD Callouts */}
+                <div
+                  className={`absolute bottom-28 right-10 space-y-2 font-mono text-[11px] text-right transition-all duration-300 ${
+                    activeZone === 'right' ? 'opacity-100 translate-x-0 text-emerald-400' : 'opacity-40 translate-x-2 text-white/70'
+                  }`}
+                >
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-black/70 backdrop-blur-md border border-emerald-500/40">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="font-semibold tracking-wider">MACHINE LEARNING & SYSTEMS ARCHITECTURE</span>
+                  </div>
+                  <div className="text-[10px] text-white/60 tracking-wider">
+                    DEEP ENSEMBLES · FASTAPI INFERENCE · CLOUD SQL ARCHITECTURE
+                  </div>
+                </div>
+              </div>
+
+              {/* CENTER DIVIDER SEAM WITH STATUS PULSE */}
+              <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-transparent via-cyan/40 to-transparent pointer-events-none flex flex-col items-center justify-center">
+                <div className="px-2 py-1 rounded-full bg-black/80 border border-cyan/40 backdrop-blur-md font-mono text-[9px] text-cyan tracking-widest uppercase">
+                  {activeZone === 'left' ? 'FLIGHT LAB' : activeZone === 'right' ? 'ML CONSOLE' : 'DUAL CONVERGENCE'}
+                </div>
+              </div>
             </div>
 
-            {/* RIGHT VIDEO */}
-            <div className="absolute top-0 right-0 w-1/2 h-full overflow-hidden">
-              <video
-                ref={rightVideoRef}
-                src="https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260625_154401_a664f076-b971-4557-8728-40ef9ea4c49b.mp4"
-                playsInline
-                muted
-                loop={isTouchDevice}
-                autoPlay={isTouchDevice}
-                preload="auto"
-                className="w-full h-full object-cover transition-opacity duration-300 opacity-90"
+            {/* MOBILE UNIFIED CINEMATIC HERO VIEW */}
+            <div className="flex md:hidden w-full h-full relative">
+              <img
+                src="./assets/images/tanishk_hero_graded.webp"
+                alt="Tanishk Sharma in Aerospace & ML Laboratory"
+                className="w-full h-full object-cover object-[48%_center]"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = './assets/images/tanishk_hero_graded.jpg';
+                }}
               />
-            </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/60 pointer-events-none" />
 
-            {/* Subtle Gradient Vignette */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none" />
+              {/* Mobile Status Tag */}
+              <div className="absolute bottom-24 left-6 right-6 font-mono text-[10px] space-y-1.5 text-center">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/80 border border-cyan/40 text-cyan">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan animate-pulse" />
+                  <span>DATA SCIENCE · SYSTEMS · AEROSPACE</span>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* ══════════════════════════════════════════
@@ -472,24 +558,32 @@ export const FluidScrollLanding: React.FC = () => {
               {/* Header Label inside Gallery */}
               <div className="max-w-7xl mx-auto mb-10 flex items-center justify-between border-b border-white/10 pb-4 font-mono text-xs text-white/60">
                 <span className="uppercase tracking-widest flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                  <span>CURATED DATA SCIENCE REPERTORY · 11 WORKS</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan animate-pulse" />
+                  <span>CURATED SYSTEMS & ML REPERTORY · 11 WORKS</span>
                 </span>
-                <span className="hidden sm:inline">SCROLL TO TRAVERSE ARCHIVE ↓</span>
+                <div className="flex items-center gap-4">
+                  <span className="hidden sm:inline text-white/40">SCROLL TO TRAVERSE ARCHIVE ↓</span>
+                  <button
+                    onClick={scrollToFullPortfolio}
+                    className="text-cyan hover:underline cursor-pointer flex items-center gap-1 font-semibold"
+                  >
+                    <span>Jump to Full Index</span>
+                    <ArrowRight size={12} />
+                  </button>
+                </div>
               </div>
 
-              {/* Scattered Grid of 10 Project Cards */}
+              {/* Scattered Grid of 11 Project Cards */}
               <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8 items-start">
                 {GALLERY_ITEMS.map((item, idx) => {
-                  // Editorial scattered offsets
                   const isOffset = idx % 2 === 1;
 
                   return (
                     <div
                       key={item.id}
                       ref={(el) => (cardRefs.current[idx] = el)}
-                      className={`bp-card relative group rounded-xl overflow-hidden aspect-[2/3] bg-neutral-950 border border-white/15 transition-all duration-300 shadow-2xl cursor-pointer ${
-                        isOffset ? 'sm:mt-12' : 'mt-0'
+                      className={`bp-card relative group rounded-xl overflow-hidden aspect-[2/3] bg-neutral-950 border border-white/15 transition-all duration-300 shadow-2xl cursor-pointer hover:border-cyan/50 ${
+                        isOffset ? 'sm:mt-10' : 'mt-0'
                       }`}
                       onClick={() => {
                         if (item.projectLink) {
@@ -508,13 +602,16 @@ export const FluidScrollLanding: React.FC = () => {
                       />
 
                       {/* Card ID Badge */}
-                      <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/70 backdrop-blur-md border border-white/20 font-mono text-[10px] text-white opacity-80 group-hover:opacity-100 transition-opacity duration-300">
-                        {idx < 9 ? `0${idx + 1}` : idx + 1}
+                      <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/75 backdrop-blur-md border border-white/20 font-mono text-[10px] text-white opacity-80 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1.5">
+                        <span>{idx < 9 ? `0${idx + 1}` : idx + 1}</span>
+                        {item.externalLink && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" title="Live Deployed Platform" />
+                        )}
                       </div>
 
                       {/* Desktop Hover Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent p-4 sm:p-5 flex flex-col justify-end opacity-90 sm:opacity-0 group-hover:opacity-100 transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
-                        <div className="font-mono text-[10px] text-white/60 uppercase tracking-wider mb-1">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent p-4 sm:p-5 flex flex-col justify-end opacity-95 sm:opacity-0 group-hover:opacity-100 transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
+                        <div className="font-mono text-[10px] text-cyan uppercase tracking-wider mb-1 font-semibold">
                           {item.category}
                         </div>
                         <h3 className="font-['Inter_Tight'] font-medium text-sm sm:text-base text-white tracking-tight leading-snug">
@@ -523,9 +620,24 @@ export const FluidScrollLanding: React.FC = () => {
                         <div className="font-mono text-[10px] text-white/50 mt-1 line-clamp-1">
                           {item.tags}
                         </div>
-                        <div className="mt-3 flex items-center gap-1.5 text-xs text-white font-mono font-bold group-hover:translate-x-1 transition-transform duration-200">
-                          <span>Inspect Model</span>
-                          <ArrowRight size={12} />
+                        <div className="mt-3 flex items-center justify-between text-xs font-mono font-bold pt-2 border-t border-white/10">
+                          <span className="text-white group-hover:translate-x-1 transition-transform duration-200 flex items-center gap-1">
+                            <span>Inspect System</span>
+                            <ArrowRight size={12} />
+                          </span>
+                          {item.externalLink && (
+                            <a
+                              href={item.externalLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 text-[11px]"
+                              title="Launch Live App"
+                            >
+                              <span>Live</span>
+                              <ExternalLink size={11} />
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -555,7 +667,7 @@ export const FluidScrollLanding: React.FC = () => {
               mixBlendMode: 'exclusion',
               transform: 'scale(0)',
             }}
-            aria-label="View Full Portfolio"
+            aria-label="View Full Technical Portfolio"
           >
             <span className="font-['Inter_Tight'] font-medium text-5xl sm:text-7xl md:text-[110px] text-black select-none tracking-tight block leading-none lowercase">
               view
@@ -627,11 +739,11 @@ export const FluidScrollLanding: React.FC = () => {
               1C. CAPTION (BELOW LOGO, LEFT SIDE)
               ══════════════════════════════════════════ */}
           <div
-            className="fixed top-28 md:top-36 left-6 md:left-10 z-20 pointer-events-none max-w-[240px] sm:max-w-[280px] anim-stagger"
+            className="fixed top-28 md:top-36 left-6 md:left-10 z-20 pointer-events-none max-w-[260px] sm:max-w-[300px] anim-stagger"
             style={{ mixBlendMode: 'exclusion', animationDelay: '0.18s' }}
           >
             <p className="font-['Inter_Tight'] font-medium text-xs text-white leading-[140%] tracking-[-0.04em] opacity-90">
-              I turn raw data into decisions — building ML models, exploring datasets, and telling stories with code. Currently a B.Tech CSE (Data Science) student.
+              I turn raw data into decisions — building ML models, exploring datasets, and telling stories with code. B.Tech CSE (Data Science) student · Aerospace Minor.
             </p>
           </div>
 
@@ -639,18 +751,41 @@ export const FluidScrollLanding: React.FC = () => {
               1D. HEADER NAVIGATION (TOP RIGHT)
               ══════════════════════════════════════════ */}
           <div
-            className="fixed top-6 right-6 md:top-8 md:right-10 z-20 flex items-center gap-6 font-['Inter_Tight'] font-medium text-xs text-white anim-stagger"
+            className="fixed top-6 right-6 md:top-8 md:right-10 z-20 flex items-center gap-5 sm:gap-7 font-['Inter_Tight'] font-medium text-xs text-white anim-stagger"
             style={{ mixBlendMode: 'exclusion', animationDelay: '0.36s' }}
           >
-            {/* ABOUT LINK */}
+            {/* WORK LINK */}
             <a
-              href="#full-portfolio"
+              href="#work"
               onClick={(e) => {
                 e.preventDefault();
-                const el = document.getElementById('about');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                scrollToSection('work');
               }}
-              className="hidden md:inline-block pointer-events-auto hover:opacity-70 transition-opacity tracking-wider cursor-pointer"
+              className="pointer-events-auto hover:opacity-70 transition-opacity tracking-wider cursor-pointer font-mono"
+            >
+              WORK
+            </a>
+
+            {/* EXPERIENCE LINK */}
+            <a
+              href="#experience"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('experience');
+              }}
+              className="hidden sm:inline-block pointer-events-auto hover:opacity-70 transition-opacity tracking-wider cursor-pointer font-mono"
+            >
+              EXPERIENCE
+            </a>
+
+            {/* ABOUT LINK */}
+            <a
+              href="#about"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('about');
+              }}
+              className="pointer-events-auto hover:opacity-70 transition-opacity tracking-wider cursor-pointer font-mono"
             >
               ABOUT
             </a>
@@ -660,9 +795,8 @@ export const FluidScrollLanding: React.FC = () => {
               href={contactInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="pointer-events-auto flex items-center gap-2 hover:opacity-70 transition-opacity tracking-wider cursor-pointer"
+              className="pointer-events-auto flex items-center gap-1.5 hover:opacity-70 transition-opacity tracking-wider cursor-pointer font-mono"
             >
-              {/* Hamburger / Menu icon */}
               <svg viewBox="0 0 16 12" className="w-3.5 h-3 fill-white">
                 <rect y="0" width="16" height="1.8" />
                 <rect y="5" width="16" height="1.8" />
@@ -673,7 +807,33 @@ export const FluidScrollLanding: React.FC = () => {
           </div>
 
           {/* ══════════════════════════════════════════
-              1E. PRODUCT INFO (STUDENT IDENTITY PANEL)
+              1E. QUICK-ACCESS BOTTOM-CENTER TRAVERSAL PILL
+              ══════════════════════════════════════════ */}
+          <div
+            className="fixed bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 pointer-events-auto flex items-center gap-3 anim-stagger"
+            style={{ mixBlendMode: 'exclusion', animationDelay: '0.45s' }}
+          >
+            <button
+              onClick={() => scrollToSection('work')}
+              className="px-4 py-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white font-mono text-[10px] tracking-widest uppercase transition-all duration-200 cursor-pointer flex items-center gap-1.5 hover:scale-105"
+            >
+              <span>Explore Systems Archive</span>
+              <span className="text-cyan">↓</span>
+            </button>
+
+            <a
+              href="https://viveka-khaki.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] tracking-wider transition-all duration-200"
+            >
+              <span>Live VIVEKA</span>
+              <ExternalLink size={10} />
+            </a>
+          </div>
+
+          {/* ══════════════════════════════════════════
+              1F. PRODUCT INFO (STUDENT IDENTITY PANEL)
               ══════════════════════════════════════════ */}
           <div
             id="outro-info"

@@ -42,7 +42,7 @@ export const AboutSection: React.FC = () => {
             </div>
             <div className="flex items-start gap-2.5">
               <span className="text-cyan font-bold">→</span>
-              <span>Advanced SQL query optimization, serverless pooling & relational schemas</span>
+              <span>Advanced SQL query optimization, cloud database architecture & relational schemas</span>
             </div>
             <div className="flex items-start gap-2.5">
               <span className="text-cyan font-bold">→</span>
