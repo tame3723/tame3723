@@ -11,7 +11,7 @@ export const AboutSection: React.FC = () => {
         </p>
 
         <p className="text-content-secondary">
-          My work emphasizes depth over collection: architecting dual-engine intelligence platforms like <strong>VIVEKA</strong> (an offline-ready PWA & Himalayan dialect speech engine backed by Supabase Cloud PostgreSQL, demonstrated at the UPES AI4SDG Conference), training production-oriented ML ensembles (XGBoost, CatBoost), benchmarking algorithm runtime behavior, and understanding mission-critical infrastructure from my technical internship at Uttarakhand Power Corporation Limited (UPCL).
+          My work emphasizes depth over collection: architecting dual-engine intelligence platforms like <strong>VIVEKA</strong> (an offline-ready PWA & Himalayan dialect speech engine backed by Supabase Cloud PostgreSQL, commended at the UPES AI4SDG Conference), modeling mission-critical database schemas and RTDAS telemetry during my technical internship at <strong>Uttarakhand Power Corporation Limited (UPCL)</strong>, constructing large-scale NLP pipelines analyzing 1.34M+ records in <strong>TechSphere Analytics</strong>, and developing discrete heuristic visualizers.
         </p>
 
         <p className="text-content-secondary">

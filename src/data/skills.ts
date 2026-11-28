@@ -54,6 +54,17 @@ export const skillsData: ISkillGroup[] = [
     }
   },
   {
+    category: "Aerospace Engineering Minor",
+    skills: [
+      "Aerodynamics & Airfoil Theory",
+      "Flight Mechanics",
+      "Computational Fluid Dynamics (CFD) Analysis",
+      "Orbital Mechanics",
+      "RC Aircraft Design & Fabrication",
+      "Telemetry & Sensor Systems"
+    ]
+  },
+  {
     category: "Computer Science Foundations",
     skills: ["Data Structures & Algorithms (DSA)", "Object-Oriented Programming (OOP)", "Database Management Systems (DBMS)", "Monte Carlo Simulation", "Cryptography & Network Security", "Git & GitHub"]
   }

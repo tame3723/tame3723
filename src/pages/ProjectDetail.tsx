@@ -42,11 +42,11 @@ export const ProjectDetail: React.FC = () => {
       <div className="max-w-4xl mx-auto px-6 space-y-12">
         {/* Back Link */}
         <a
-          href="#/#work"
-          className="inline-flex items-center gap-2 text-xs font-mono text-content-secondary hover:text-content-primary transition-colors"
+          href="#/#projects"
+          className="inline-flex items-center gap-2 text-xs font-mono text-cyan hover:underline transition-colors"
         >
           <ArrowLeft size={14} />
-          <span>BACK TO SELECTED WORK</span>
+          <span>BACK TO VERIFIED SYSTEMS</span>
         </a>
 
         {/* Top Overview Image Block */}

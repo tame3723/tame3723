@@ -1,10 +1,10 @@
 import React from 'react';
-import { FluidScrollLanding } from '../components/FluidScrollLanding';
+import { ModernHero } from '../components/ModernHero';
 import { SectionHeader } from '../components/SectionHeader';
 import { FeaturedProject } from '../components/FeaturedProject';
 import { ProjectCard } from '../components/ProjectCard';
-import { ProjectArchive } from '../components/ProjectArchive';
 import { Timeline } from '../components/Timeline';
+import { EvidenceAndHonors } from '../components/EvidenceAndHonors';
 import { AboutSection } from '../components/AboutSection';
 import { TechDomains } from '../components/TechDomains';
 import { Education } from '../components/Education';
@@ -17,73 +17,74 @@ import { achievementsData } from '../data/achievements';
 
 export const Home: React.FC = () => {
   const featured = projectsData.find((p) => p.featured) || projectsData[0];
-  const supporting = projectsData.filter((p) => !p.featured && !p.archived);
+  const supporting = projectsData.filter((p) => !p.featured);
 
   return (
-    <div className="portfolio-page bg-surface-deep text-content-primary min-h-screen relative z-10">
-      {/* Continuous Fluid Scroll Landing */}
-      <FluidScrollLanding />
+    <div className="portfolio-page bg-surface-deep text-content-primary min-h-screen relative z-10 font-sans">
+      {/* ─── MODERN HIGH-IMPACT HERO SECTION (Natural Scroll, Zero Lag) ─── */}
+      <ModernHero />
 
-      <main className="max-w-6xl mx-auto px-6 space-y-32 py-20">
-        {/* 01 — WORK */}
-        <section id="work" className="scroll-mt-24">
+      <main className="max-w-6xl mx-auto px-6 space-y-28 py-16">
+        {/* 01 — VERIFIED SYSTEMS (THE CORE 4) */}
+        <section id="projects" className="scroll-mt-24 space-y-8">
           <SectionHeader
             index="01"
-            title="SELECTED WORK"
-            subtitle="Evidence-grounded decision intelligence, predictive machine learning ensembles, algorithmic benchmarking, and enterprise utility infrastructure."
+            title="VERIFIED SYSTEMS"
+            subtitle="Four evidence-backed implementations: VIVEKA dual-engine intelligence platform, UPCL enterprise power infrastructure, TechSphere NLP engine, and Graph Coloring discrete visualizer."
           />
 
           <div className="space-y-8">
-            {/* Featured Hero System */}
+            {/* Flagship System: VIVEKA */}
             <FeaturedProject project={featured} />
 
-            {/* Supporting Systems Grid */}
+            {/* Supporting Verified Systems Grid: UUDMS (UPCL), TechSphere, Graph Coloring */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {supporting.map((project, idx) => (
                 <ProjectCard key={project.id} project={project} index={idx + 1} />
               ))}
             </div>
-
-            {/* Collapsible Archive for Secondary Work */}
-            <ProjectArchive projects={projectsData} />
           </div>
         </section>
 
-        {/* 02 — EXPERIENCE */}
+        {/* 02 — WORK EXPERIENCE */}
         <section id="experience" className="scroll-mt-24">
           <SectionHeader
             index="02"
-            title="EXPERIENCE"
-            subtitle="Hands-on engineering exposure across state power utility infrastructure and data operations."
+            title="WORK & SOCIAL EXPERIENCE"
+            subtitle="Hands-on engineering exposure across state power utility infrastructure (UPCL) and community social leadership (BUDS NGO)."
           />
           <Timeline experiences={experienceData} />
         </section>
 
-        {/* 03 — ABOUT */}
-        <section id="about" className="scroll-mt-24">
-          <SectionHeader
-            index="03"
-            title="ABOUT"
-          />
-          <AboutSection />
-        </section>
+        {/* 03 — PHOTOGRAPHIC EVIDENCE & HONORS */}
+        <EvidenceAndHonors />
 
-        {/* 04 — SKILLS / TECHNICAL */}
+        {/* 04 — TECHNICAL DEPTH / SKILLS */}
         <section id="skills" className="scroll-mt-24">
           <SectionHeader
             index="04"
-            title="TECHNICAL DEPTH"
-            subtitle="Core technical proficiencies structured across specialized computing domains."
+            title="TECHNICAL DEPTH & DOMAINS"
+            subtitle="Structured proficiencies across Core Languages, Machine Learning, Backend Engineering, Aerospace Minor, and Professional Communication."
           />
           <TechDomains skillGroups={skillsData} />
         </section>
 
-        {/* 05 — EDUCATION & HONORS */}
-        <section id="education" className="scroll-mt-24">
+        {/* 05 — ABOUT */}
+        <section id="about" className="scroll-mt-24">
           <SectionHeader
             index="05"
+            title="ABOUT TANISHK SHARMA"
+            subtitle="From Jodhpur to Gurugram to UPES Dehradun: combining data science, software systems, and aerospace engineering."
+          />
+          <AboutSection />
+        </section>
+
+        {/* 06 — ACADEMICS & RECOGNITIONS */}
+        <section id="education" className="scroll-mt-24">
+          <SectionHeader
+            index="06"
             title="ACADEMICS & HONORS"
-            subtitle="Academic credentials, departmental rank standing, and verified commendations."
+            subtitle="Academic credentials, departmental rank standing, and verified institutional commendations."
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -98,7 +99,7 @@ export const Home: React.FC = () => {
         </section>
       </main>
 
-      {/* 06 — CONTACT */}
+      {/* 07 — CONTACT */}
       <Contact />
     </div>
   );

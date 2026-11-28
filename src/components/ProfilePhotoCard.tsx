@@ -9,7 +9,7 @@ interface ProfilePhotoCardProps {
 
 export const ProfilePhotoCard: React.FC<ProfilePhotoCardProps> = ({
   className = '',
-  imageSrc = './assets/images/tanishk_portrait.webp',
+  imageSrc = './assets/images/tanishk_avatar_real.webp',
 }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
