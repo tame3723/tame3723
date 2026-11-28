@@ -1,25 +1,30 @@
 import React from 'react';
 
 interface SectionHeadingProps {
+  index: string;
   title: string;
   subtitle?: string;
 }
 
-export const SectionHeading: React.FC<SectionHeadingProps> = ({ title, subtitle }) => {
+export const SectionHeading: React.FC<SectionHeadingProps> = ({
+  index,
+  title,
+  subtitle,
+}) => {
   return (
-    <div className="mb-10 md:mb-14">
-      <div className="flex items-center gap-3 mb-2">
-        <div className="h-1.5 w-1.5 bg-brand-accent rounded-full animate-pulse" />
-        <span className="text-xs uppercase tracking-[0.2em] font-semibold text-brand-accent">
-          {title}
-        </span>
+    <div className="mb-12">
+      <div className="flex items-center gap-4 text-xs font-mono tracking-widest text-zinc-400 uppercase mb-3">
+        <span className="text-emerald-400 font-bold">{index}</span>
+        <span>—</span>
+        <span className="text-zinc-200 font-bold">{title}</span>
+        <div className="flex-grow h-px bg-zinc-800" />
       </div>
+
       {subtitle && (
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-brand-textPrimary">
+        <p className="text-sm text-zinc-400 max-w-2xl font-sans mt-2">
           {subtitle}
-        </h2>
+        </p>
       )}
-      <div className="h-px bg-gradient-to-r from-brand-border via-brand-border/30 to-transparent mt-4 w-full" />
     </div>
   );
 };

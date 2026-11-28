@@ -1,78 +1,121 @@
-import React from 'react';
-import { ArrowRight, Github, ExternalLink } from 'lucide-react';
+import React, { useState } from 'react';
 import { IProject } from '../data/types';
+import { ArrowUpRight, ExternalLink, Github, Lock } from 'lucide-react';
 
 interface ProjectCardProps {
   project: IProject;
+  index: number;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 4;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -4;
+    setTilt({ x, y });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
   return (
-    <div className={`group relative bg-brand-surface rounded-lg border transition-all duration-300 hover:border-brand-borderHover hover:-translate-y-1 ${
-      project.featured 
-        ? 'border-brand-accent/40 col-span-1 lg:col-span-2 p-6 md:p-8 hover:shadow-md bg-gradient-to-tr from-brand-surface to-brand-background/40' 
-        : 'border-brand-border p-6 hover:shadow-sm'
-    }`}>
-      {/* Category Tag */}
-      <span className="text-[10px] uppercase tracking-wider font-semibold text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded-full border border-brand-accent/10">
-        {project.category}
-      </span>
+    <div
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: `perspective(1000px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
+        transition: 'transform 0.2s ease-out, border-color 0.25s ease, box-shadow 0.25s ease',
+      }}
+      className="bg-surface/80 border border-line rounded-xl p-6 flex flex-col justify-between space-y-6 hover:border-cyan/40 hover:shadow-xl hover:shadow-cyan/5 transition-all group"
+    >
+      <div className="space-y-4">
+        {/* Card header */}
+        <div className="flex items-center justify-between text-xs font-mono text-content-muted">
+          <div className="flex items-center gap-2">
+            {project.id === 'uudms' && (
+              <img
+                src="./assets/images/UPCL_logo.png"
+                alt="UPCL"
+                className="w-5 h-5 rounded-full object-contain"
+              />
+            )}
+            <span className="text-cyan font-semibold uppercase text-[11px]">
+              {project.category}
+            </span>
+          </div>
+          <span className="text-content-faint">0{index + 1}</span>
+        </div>
 
-      {/* Project Title */}
-      <h3 className={`font-bold text-brand-textPrimary group-hover:text-brand-accent transition-colors mt-4 mb-2 ${
-        project.featured ? 'text-xl md:text-2xl' : 'text-lg'
-      }`}>
-        {project.name}
-      </h3>
+        {/* Title */}
+        <h4 className="text-xl font-bold text-content-primary tracking-tight">
+          {project.name}
+        </h4>
 
-      {/* Description */}
-      <p className="text-brand-textSecondary text-sm leading-relaxed mb-6">
-        {project.shortDescription}
-      </p>
+        {/* Short Description */}
+        <p className="text-xs text-content-secondary leading-relaxed font-sans">
+          {project.shortDescription}
+        </p>
 
-      {/* Tech Tags */}
-      <div className="flex flex-wrap gap-1.5 mb-8">
-        {project.tags.map((tag) => (
-          <span 
-            key={tag} 
-            className="text-xs bg-brand-background text-brand-textSecondary border border-brand-border px-2.5 py-1 rounded font-medium"
-          >
-            {tag}
-          </span>
-        ))}
+        {/* Confidential Notice */}
+        {project.isConfidential && (
+          <div className="p-3 bg-surface-elevated/80 border border-line rounded text-[11px] font-mono text-content-secondary flex items-start gap-2">
+            <Lock size={13} className="text-cyan shrink-0 mt-0.5" />
+            <span className="leading-relaxed">
+              Confidential Enterprise System: Developed at UPCL under state utility policy.
+            </span>
+          </div>
+        )}
       </div>
 
-      {/* Dynamic Link Interactions */}
-      <div className="flex items-center justify-between mt-auto pt-4 border-t border-brand-border">
-        <a 
-          href={`#/project/${project.id}`} 
-          className="inline-flex items-center gap-1.5 text-xs text-brand-accent hover:text-brand-accentHover font-semibold transition-colors"
-        >
-          <span>Explore Architecture Case Study</span>
-          <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-        </a>
-
-        <div className="flex items-center gap-3">
-          <a 
-            href={project.githubUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            title="View Code on GitHub"
-            className="text-brand-textMuted hover:text-brand-textPrimary transition-colors p-1"
-          >
-            <Github size={16} />
-          </a>
-          {project.liveUrl && (
-            <a 
-              href={project.liveUrl} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              title="View Live Site"
-              className="text-brand-textMuted hover:text-brand-textPrimary transition-colors p-1"
+      {/* Footer tags and links */}
+      <div className="space-y-4 pt-4 border-t border-line">
+        <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2 py-0.5 bg-surface-elevated border border-line rounded text-content-muted"
             >
-              <ExternalLink size={16} />
-            </a>
-          )}
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between font-mono text-xs pt-1">
+          <a
+            href={`#/project/${project.id}`}
+            className="inline-flex items-center gap-1 text-content-primary hover:text-cyan transition-colors font-semibold"
+          >
+            <span>CASE STUDY</span>
+            <ArrowUpRight size={13} />
+          </a>
+
+          <div className="flex items-center gap-3">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-content-muted hover:text-content-primary transition-colors"
+                aria-label="Source code"
+              >
+                <Github size={14} />
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-content-muted hover:text-content-primary transition-colors"
+                aria-label="Live preview"
+              >
+                <ExternalLink size={14} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>

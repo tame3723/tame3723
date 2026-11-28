@@ -1,117 +1,157 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Github, Linkedin, FileText } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { Github, Linkedin, ArrowUpRight, Menu, X } from 'lucide-react';
+import { contactInfo } from '../data/skills';
 
 export const Navbar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  const isHome = pathname === '/' || pathname === '';
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const fullPortfolioEl = document.getElementById('full-portfolio');
+      if (fullPortfolioEl) {
+        const rect = fullPortfolioEl.getBoundingClientRect();
+        setScrolled(rect.top <= 120);
+      } else {
+        setScrolled(window.scrollY > 80);
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const showNavbar = !isHome || scrolled;
+
   const navLinks = [
-    { label: 'Home', href: '#/' },
-    { label: 'About', href: '#/#about' },
-    { label: 'Education', href: '#/#education' },
-    { label: 'Skills', href: '#/#skills' },
-    { label: 'Experience', href: '#/#experience' },
-    { label: 'Achievements', href: '#/#achievements' },
-    { label: 'Projects', href: '#/#work' },
-    { label: 'Contact', href: '#/#contact' }
+    { label: 'WORK', href: '#/#work' },
+    { label: 'EXPERIENCE', href: '#/#experience' },
+    { label: 'ABOUT', href: '#/#about' },
+    { label: 'SKILLS', href: '#/#skills' },
+    { label: 'EDUCATION', href: '#/#education' },
+    { label: 'CONTACT', href: '#/#contact' },
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-brand-surface/80 backdrop-blur-md border-b border-brand-border py-4' : 'bg-transparent py-6'
-    }`}>
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Monogram/Logo */}
-        <a href="#/" className="text-lg font-bold tracking-wider text-brand-textPrimary group flex items-center gap-2">
-          <span className="text-brand-accent group-hover:text-brand-textPrimary transition-colors">&lt;</span>
-          TS
-          <span className="text-brand-accent group-hover:text-brand-textPrimary transition-colors">/&gt;</span>
-        </a>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        showNavbar
+          ? 'bg-surface-deep/90 backdrop-blur-md border-b border-line py-3.5 opacity-100 translate-y-0'
+          : 'opacity-0 pointer-events-none -translate-y-4 py-3.5'
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        {/* Monogram & Recruiter Status Pill */}
+        <div className="flex items-center gap-3">
+          <a
+            href="#/#top"
+            className="font-mono font-bold text-sm tracking-wider text-content-primary hover:text-cyan transition-colors flex items-center gap-1.5"
+          >
+            <span>TS</span>
+            <span className="text-content-faint">/</span>
+          </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-8">
-          <ul className="flex items-center gap-8">
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                <a 
-                  href={link.href} 
-                  className="text-sm font-medium text-brand-textSecondary hover:text-brand-accent transition-colors duration-200"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="h-4 w-px bg-brand-border" />
-          <div className="flex items-center gap-4">
-            <a href="https://github.com/tame3723" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="text-brand-textMuted hover:text-brand-accent transition-colors">
-              <Github size={18} />
-            </a>
-            <a href="https://www.linkedin.com/in/tanishk-sharma-235a89324/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="text-brand-textMuted hover:text-brand-accent transition-colors">
-              <Linkedin size={18} />
-            </a>
-            <a href="resume.pdf" download="Tanishk_Sharma_Resume.pdf" className="inline-flex items-center gap-1.5 text-xs border border-brand-accent/20 hover:border-brand-accent hover:bg-brand-accent/5 px-3 py-1.5 rounded text-brand-accent transition-all font-semibold">
-              <FileText size={14} />
-              <span>Resume</span>
-            </a>
+          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span>OPEN TO WORK · 2026</span>
           </div>
         </div>
 
+        {/* Desktop Links */}
+        <nav className="hidden md:flex items-center gap-7">
+          {navLinks.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className="text-xs font-mono tracking-wider text-content-secondary hover:text-content-primary transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+
+          <a
+            href={contactInfo.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-mono text-content-primary hover:text-cyan transition-colors pl-3 border-l border-line"
+          >
+            <span>RESUME</span>
+            <ArrowUpRight size={12} />
+          </a>
+
+          <div className="flex items-center gap-3 pl-3 border-l border-line text-content-secondary">
+            <a
+              href={contactInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-content-primary transition-colors"
+              aria-label="GitHub Profile"
+            >
+              <Github size={15} />
+            </a>
+            <a
+              href={contactInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-content-primary transition-colors"
+              aria-label="LinkedIn Profile"
+            >
+              <Linkedin size={15} />
+            </a>
+          </div>
+        </nav>
+
         {/* Mobile Toggle */}
-        <button 
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="lg:hidden text-brand-textPrimary focus:outline-none p-1 border border-brand-border rounded hover:bg-brand-surface transition-colors"
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="md:hidden text-content-secondary hover:text-content-primary p-1"
+          aria-label="Toggle Navigation Menu"
         >
-          {isOpen ? <X size={20} /> : <Menu size={20} />}
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile Menu Drawer */}
-      {isOpen && (
-        <div className="lg:hidden fixed inset-0 top-[65px] bg-brand-surface/95 backdrop-blur-md z-40 border-t border-brand-border">
-          <div className="flex flex-col h-full px-8 py-10 gap-8">
-            <ul className="flex flex-col gap-6">
-              {navLinks.map((link) => (
-                <li key={link.label}>
-                  <a 
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="text-xl font-semibold text-brand-textSecondary hover:text-brand-accent transition-colors block py-2"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="h-px bg-brand-border w-full my-4" />
-            <div className="flex items-center gap-6">
-              <a href="https://github.com/tame3723" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-brand-textMuted hover:text-brand-accent transition-colors flex items-center gap-2">
-                <Github size={20} /> <span className="text-sm font-semibold">GitHub</span>
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-surface-deep/95 backdrop-blur-lg border-b border-line px-6 py-5 space-y-3 font-mono text-xs">
+          {navLinks.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-content-secondary hover:text-content-primary py-1.5 transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+
+          <div className="pt-3 border-t border-line flex items-center justify-between">
+            <a
+              href={contactInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-cyan font-bold"
+            >
+              <span>RESUME PDF</span>
+              <ArrowUpRight size={12} />
+            </a>
+
+            <div className="flex items-center gap-4 text-content-secondary">
+              <a href={contactInfo.github} target="_blank" rel="noopener noreferrer">
+                <Github size={16} />
               </a>
-              <a href="https://www.linkedin.com/in/tanishk-sharma-235a89324/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-brand-textMuted hover:text-brand-accent transition-colors flex items-center gap-2">
-                <Linkedin size={20} /> <span className="text-sm font-semibold">LinkedIn</span>
+              <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer">
+                <Linkedin size={16} />
               </a>
             </div>
-            <a 
-              href="resume.pdf" 
-              download="Tanishk_Sharma_Resume.pdf"
-              onClick={() => setIsOpen(false)}
-              className="text-center bg-brand-surface border border-brand-accent/30 text-brand-accent py-3 rounded-md font-semibold text-sm hover:bg-brand-accent hover:text-white transition-all"
-            >
-              Download Resume
-            </a>
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 };

@@ -4,31 +4,45 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        brand: {
-          background: '#F5F8FC', // Calming light slate-blue
-          surface: '#FFFFFF',    // Crisp white card canvas
-          card: '#FFFFFF',
-          cardHover: '#F1F5F9',  // Smooth hover container backgrounds
-          textPrimary: '#0F172A',// Authoritative dark slate for headers
-          textSecondary: '#475569',// Highly readable charcoal grey for paragraphs
-          textMuted: '#64748B',  // Calming steel grey for dates & tags
-          accent: '#2563EB',     // Professional Royal Blue accents
-          accentHover: '#1D4ED8',// Deepened blue interactive trigger states
-          lightAccent: '#DBEAFE',// Soft cyan-blue highlights
-          border: '#DCE4EE',     // Low-contrast elegant divider lines
-          borderHover: '#CBD5E1',
-        }
+        surface: {
+          deep: '#08080A',
+          DEFAULT: '#111114',
+          elevated: '#1A1A1F',
+        },
+        line: {
+          DEFAULT: '#1E1E24',
+          hover: '#2A2A32',
+          strong: '#3A3A44',
+        },
+        content: {
+          primary: '#EDEDEF',
+          secondary: '#8A8A96',
+          muted: '#55555F',
+          faint: '#3A3A42',
+        },
+        cyan: {
+          DEFAULT: '#06B6D4',
+          dim: 'rgba(6, 182, 212, 0.12)',
+          glow: 'rgba(6, 182, 212, 0.25)',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        'inter-tight': ['"Inter Tight"', 'sans-serif'],
+        inter: ['Inter', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'Menlo', 'monospace'],
       },
-      boxShadow: {
-        accentGlow: '0 4px 20px rgba(37, 99, 235, 0.08)',
-      }
+      fontSize: {
+        'display': 'clamp(3.5rem, 8vw, 8rem)',
+        'heading': 'clamp(2rem, 4vw, 3.5rem)',
+        'subheading': 'clamp(1.25rem, 2.5vw, 1.75rem)',
+      },
+      animation: {
+        'pulse-slow': 'pulse 3s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

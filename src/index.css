@@ -1,53 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    color-scheme: light;
-  }
+/* ═══════════════════════════════════════════
+   COMPUTATIONAL UNIVERSE — Global Styles
+   ═══════════════════════════════════════════ */
 
-  body {
-    @apply bg-brand-background text-brand-textSecondary font-sans antialiased;
-    overflow-x: hidden;
-  }
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #EDEDEF;
+  background-color: #08080A;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-  /* Eye-friendly selection highlight color */
-  ::selection {
-    @apply bg-brand-accent/20 text-brand-accent;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  /* Custom subtle light-mode scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    @apply bg-brand-background;
-  }
-  ::-webkit-scrollbar-thumb {
-    @apply bg-brand-border rounded;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-brand-textMuted/30;
+html {
+  scroll-behavior: smooth;
+  background-color: #000000;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #000000;
+  overflow-x: hidden;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(6, 182, 212, 0.2);
+  color: #EDEDEF;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08080A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A32;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3A3A44;
+}
+
+/* ═══════════════════════════════════════════
+   Typography Utilities
+   ═══════════════════════════════════════════ */
+
+.font-display {
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.font-heading {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* ═══════════════════════════════════════════
+   Section Divider Line
+   ═══════════════════════════════════════════ */
+
+.section-line {
+  height: 1px;
+  background: linear-gradient(90deg, #1E1E24 0%, #2A2A32 50%, #1E1E24 100%);
+}
+
+/* ═══════════════════════════════════════════
+   Glass Surface
+   ═══════════════════════════════════════════ */
+
+.glass-surface {
+  background: rgba(17, 17, 20, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #1E1E24;
+}
+
+/* ═══════════════════════════════════════════
+   Card Hover Tilt
+   ═══════════════════════════════════════════ */
+
+.card-tilt {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.card-tilt-inner {
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+/* ═══════════════════════════════════════════
+   Subtle Glow
+   ═══════════════════════════════════════════ */
+
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.08), 0 0 60px rgba(6, 182, 212, 0.04);
+}
+
+/* ═══════════════════════════════════════════
+   Reduced Motion
+   ═══════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* Slower, subtle ambient background floats (SRS Section 16 compliant) */
-@keyframes float-slow {
-  0% { transform: translateY(0px) translateX(0px); }
-  50% { transform: translateY(-8px) translateX(5px); }
-  100% { transform: translateY(0px) translateX(0px); }
-}
-@keyframes float-medium {
-  0% { transform: translateY(0px) translateX(0px); }
-  50% { transform: translateY(6px) translateX(-6px); }
-  100% { transform: translateY(0px) translateX(0px); }
+/* ═══════════════════════════════════════════
+   Three.js Canvas
+   ═══════════════════════════════════════════ */
+
+.three-canvas-container canvas {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none;
 }
 
-.animate-float-slow {
-  animation: float-slow 18s ease-in-out infinite;
+/* ═══════════════════════════════════════════
+   Octagonal Cut-Path Buttons & Hero Animations
+   ═══════════════════════════════════════════ */
+
+.btn-cut {
+  clip-path: polygon(
+    12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px
+  );
 }
-.animate-float-medium {
-  animation: float-medium 12s ease-in-out infinite;
+
+.btn-cut-border {
+  position: relative;
+  background: white;
+  clip-path: polygon(
+    12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px
+  );
 }
+
+.btn-cut-border::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: black;
+  clip-path: polygon(
+    11px 0%, calc(100% - 11px) 0%, 100% 11px, 100% calc(100% - 11px),
+    calc(100% - 11px) 100%, 11px 100%, 0% calc(100% - 11px), 0% 11px
+  );
+  z-index: 0;
+}
+
+.btn-cut-border > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-cut-sm {
+  clip-path: polygon(
+    8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px),
+    calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px
+  );
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+.anim-stagger {
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.anim-fade {
+  opacity: 0;
+  animation: fadeIn 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+/* ═══════════════════════════════════════════
+   Black Panel Scroll-Driven Project Gallery
+   ═══════════════════════════════════════════ */
+
+.bp-card {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-card {
+    will-change: auto;
+  }
+}
+
+

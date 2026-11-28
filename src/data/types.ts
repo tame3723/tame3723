@@ -4,9 +4,12 @@ export interface IProject {
   category: string;
   shortDescription: string;
   tags: string[];
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
+  archived?: boolean;
+  isConfidential?: boolean;
+  confidentialityNote?: string;
   problem: string;
   motivation: string;
   solution: string;
@@ -24,31 +27,57 @@ export interface IExperience {
   organization: string;
   role: string;
   period: string;
+  exactPeriod?: string;
+  type: string;
+  location?: string;
   bullets: string[];
   skills: string[];
   projectLink?: string;
+  isConfidential?: boolean;
+  confidentialityNote?: string;
+  logo?: string;
+  certificateUrl?: string;
+  certificateTitle?: string;
 }
 
 export interface ISkillGroup {
   category: string;
   skills: string[];
+  certificate?: {
+    name: string;
+    fileUrl: string;
+    issuer: string;
+  };
 }
 
-export interface IEducation {
+export interface IEducationItem {
   institution: string;
   degree: string;
-  specialization: string;
+  specialization?: string;
   minor?: string;
-  graduationYear: string;
-  cgpa: string;
-  currentStage: string;
+  period: string;
+  score: string;
+  scoreLabel: string;
+  highlights?: string[];
 }
 
 export interface IAchievement {
   id: string;
   title: string;
-  issuer?: string;
+  issuer: string;
   description: string;
-  verificationLink?: string;
   category: 'academic' | 'leadership' | 'certification';
+  certificateFile?: string;
+  date?: string;
+}
+
+export interface IContactInfo {
+  email: string;
+  phone: string;
+  location: string;
+  github: string;
+  linkedin: string;
+  instagram: string;
+  resumeUrl: string;
+  formspreeEndpoint: string;
 }
