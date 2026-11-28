@@ -33,11 +33,20 @@ export const skillsData: ISkillGroup[] = [
   },
   {
     category: "Databases & Cloud Architecture",
-    skills: ["PostgreSQL (Supabase)", "SQLAlchemy ORM", "MySQL", "SQLite", "MongoDB", "Serverless Pooling (NullPool)", "Relational Schema Design", "Role-Based Access (RBAC)", "Database Indexing"]
+    skills: ["PostgreSQL (Supabase)", "SQLAlchemy ORM", "MySQL", "SQLite", "MongoDB", "Cloud Database Architecture", "Relational Schema Design", "Role-Based Access Control (RBAC)", "Database Indexing"]
   },
   {
     category: "Professional Workplace Communication & Leadership",
-    skills: ["Assertive Communication", "Conflict De-escalation", "Difficult Conversations & Stakeholder Alignment", "Team Leadership", "Cross-Functional Collaboration"],
+    skills: [
+      "Problem Solving",
+      "Adaptability & Agility",
+      "Decisiveness",
+      "Team Leadership",
+      "Cross-Functional Collaboration",
+      "Conflict De-escalation",
+      "Assertive Communication",
+      "Stakeholder Management"
+    ],
     certificate: {
       name: "Handling Difficult Conversations",
       fileUrl: "./assets/certificates/FutureLearn_Handling_Difficult_Conversations_Tanishk_Sharma.pdf",

@@ -388,7 +388,7 @@ export const VivekaDualSystemVisual: React.FC = () => {
               <div className="flex items-center gap-2 self-start md:self-auto shrink-0 font-mono text-[10px]">
                 <span className="px-2.5 py-1 rounded bg-surface border border-line text-cyan font-bold flex items-center gap-1">
                   <Server size={11} />
-                  <span>SUPABASE NULLPOOL</span>
+                  <span>SUPABASE POSTGRESQL</span>
                 </span>
                 <span className="px-2.5 py-1 rounded bg-surface border border-line text-emerald-400 font-bold flex items-center gap-1">
                   <ShieldCheck size={11} />

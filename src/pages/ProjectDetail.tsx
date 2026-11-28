@@ -221,11 +221,11 @@ export const ProjectDetail: React.FC = () => {
                     <span>Subsystem B: Shodh Monograph Portal</span>
                   </div>
                   <p className="text-content-secondary font-sans text-xs leading-relaxed">
-                    Institutional research monograph with 4-quadrant epistemic evidence sorting (Supporting, Conflicting, Contextual, Unknowns), 5-stage decision simulator, Panchayat field governance review suite, Recharts analytics, and Cloud PostgreSQL on Supabase configured with NullPool to prevent serverless connection exhaustion.
+                    Institutional research monograph with 4-quadrant epistemic evidence sorting (Supporting, Conflicting, Contextual, Unknowns), 5-stage decision simulator, Panchayat field governance review suite, Recharts analytics, and Cloud PostgreSQL on Supabase configured with connection management to prevent serverless connection exhaustion.
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-1 text-[10px]">
                     <span className="px-2 py-0.5 bg-surface-elevated border border-line rounded text-cyan">4-Quadrant Sorting</span>
-                    <span className="px-2 py-0.5 bg-surface-elevated border border-line rounded text-cyan">Supabase NullPool</span>
+                    <span className="px-2 py-0.5 bg-surface-elevated border border-line rounded text-cyan">Cloud PostgreSQL</span>
                     <span className="px-2 py-0.5 bg-surface-elevated border border-line rounded text-cyan">Multi-LLM Failover</span>
                   </div>
                 </div>
