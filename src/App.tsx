@@ -1,4 +1,4 @@
-import React, { useEffect, Suspense, lazy } from 'react';
+import React, { useEffect } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import { Navbar } from './components/Navbar';
@@ -8,11 +8,6 @@ import { ProjectDetail } from './pages/ProjectDetail';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ToastProvider } from './components/Toast';
 import { BackToTop } from './components/BackToTop';
-
-// Deferred lazy-load of Three.js particle canvas to keep initial bundle ultra-fast
-const ParticleField = lazy(() =>
-  import('./components/ParticleField').then((m) => ({ default: m.ParticleField }))
-);
 
 const ScrollToTop: React.FC = () => {
   const { pathname, hash } = useLocation();
@@ -41,7 +36,7 @@ export const App: React.FC = () => {
     }
 
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       smoothWheel: true,
@@ -66,12 +61,7 @@ export const App: React.FC = () => {
         <ScrollToTop />
         <ScrollProgress />
 
-        {/* Global Three.js / React Three Fiber Computational Universe (Lazy Loaded) */}
-        <Suspense fallback={null}>
-          <ParticleField />
-        </Suspense>
-
-        <div className="flex flex-col min-h-screen bg-surface-deep text-content-primary font-sans relative">
+        <div className="flex flex-col min-h-screen bg-obsidian text-lighttext font-sans relative">
           <Navbar />
 
           <main className="flex-grow">

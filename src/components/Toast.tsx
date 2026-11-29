@@ -35,30 +35,30 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none font-mono text-xs">
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none text-xs">
         <AnimatePresence>
           {toasts.map((toast) => (
             <motion.div
               key={toast.id}
-              initial={{ opacity: 0, y: 15, scale: 0.95 }}
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.95 }}
-              transition={{ duration: 0.15 }}
-              className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded border backdrop-blur-md shadow-lg ${
+              exit={{ opacity: 0, y: 6, scale: 0.96 }}
+              transition={{ duration: 0.16 }}
+              className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-[4px] border bg-obsidian-raised shadow-xl ${
                 toast.type === 'success'
-                  ? 'bg-surface-elevated/95 border-cyan text-content-primary'
+                  ? 'border-saffron/40 text-lighttext'
                   : toast.type === 'error'
-                  ? 'bg-surface-elevated/95 border-rose-600 text-rose-300'
-                  : 'bg-surface-elevated/95 border-line text-content-secondary'
+                  ? 'border-rose-500/40 text-rose-300'
+                  : 'border-lighttext/15 text-lighttext-muted'
               }`}
             >
-              {toast.type === 'success' && <CheckCircle2 className="text-cyan shrink-0" size={16} />}
-              {toast.type === 'error' && <AlertCircle className="text-rose-500 shrink-0" size={16} />}
-              {toast.type === 'info' && <Info className="text-cyan shrink-0" size={16} />}
+              {toast.type === 'success' && <CheckCircle2 className="text-saffron shrink-0" size={16} />}
+              {toast.type === 'error' && <AlertCircle className="text-rose-400 shrink-0" size={16} />}
+              {toast.type === 'info' && <Info className="text-saffron shrink-0" size={16} />}
               <span className="font-medium">{toast.message}</span>
               <button
                 onClick={() => removeToast(toast.id)}
-                className="ml-auto text-content-muted hover:text-content-primary transition-colors p-0.5"
+                className="ml-auto text-lighttext-muted hover:text-lighttext transition-colors p-0.5 cursor-pointer"
                 aria-label="Dismiss notification"
               >
                 <X size={13} />

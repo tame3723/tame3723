@@ -1,175 +1,147 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Github, Linkedin, ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Menu, X } from 'lucide-react';
 import { contactInfo } from '../data/skills';
 
+const NAV_ITEMS = [
+  { label: 'About', id: 'about' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Gallery', id: 'gallery' },
+  { label: 'Education', id: 'education' },
+  { label: 'Contact', id: 'contact' },
+];
+
 export const Navbar: React.FC = () => {
-  const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState<string>('about');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
-
   const isHome = pathname === '/' || pathname === '';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
+    if (!isHome) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: '-20% 0px -60% 0px', threshold: 0.05 }
+    );
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    NAV_ITEMS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
 
-  const navLinks = [
-    { label: 'PROJECTS', id: 'projects' },
-    { label: 'EXPERIENCE', id: 'experience' },
-    { label: 'EVIDENCE', id: 'evidence' },
-    { label: 'SKILLS', id: 'skills' },
-    { label: 'ABOUT', id: 'about' },
-    { label: 'CONTACT', id: 'contact' },
-  ];
+    return () => observer.disconnect();
+  }, [isHome]);
 
   const handleNavClick = (id: string, e: React.MouseEvent) => {
     if (isHome) {
       e.preventDefault();
       const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      setActiveId(id);
       setMobileMenuOpen(false);
     }
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3.5 ${
-        scrolled
-          ? 'bg-surface-deep/90 backdrop-blur-xl border-b border-line shadow-xl'
-          : 'bg-surface-deep/40 backdrop-blur-md border-b border-line/40'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        {/* Monogram, Name & Status Pill */}
-        <div className="flex items-center gap-3">
-          <a
-            href="#/"
-            onClick={(e) => {
-              if (isHome) {
+    <header className="sticky top-0 z-40 h-[72px] bg-obsidian/85 backdrop-blur-lg border-b border-lighttext/10">
+      <div className="max-w-[1180px] mx-auto px-6 sm:px-10 h-full flex items-center justify-between gap-4">
+        <div className="flex items-center">
+          {!isHome ? (
+            <a
+              href="#/#projects"
+              className="inline-flex items-center gap-2 text-xs font-medium text-lighttext-muted hover:text-saffron transition-colors"
+            >
+              <ArrowLeft size={14} />
+              <span>Back to Portfolio</span>
+            </a>
+          ) : (
+            <a
+              href="#/"
+              onClick={(e) => {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-              }
-            }}
-            className="flex items-center gap-2 group cursor-pointer"
-          >
-            <div className="w-8 h-8 rounded-lg bg-surface border border-cyan/30 flex items-center justify-center font-mono font-bold text-xs text-content-primary group-hover:border-cyan group-hover:text-cyan transition-colors">
-              TS
-            </div>
-            <div className="hidden sm:flex flex-col">
-              <span className="font-sans font-bold text-sm text-content-primary group-hover:text-cyan transition-colors tracking-tight">
-                Tanishk Sharma
-              </span>
-              <span className="font-mono text-[10px] text-content-muted leading-none">
-                Data Science · Systems
-              </span>
-            </div>
-          </a>
-
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-semibold ml-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>OPEN TO 2026 ROLES</span>
-          </div>
+              }}
+              className="font-display font-bold text-[24px] tracking-[-0.08em] text-lighttext hover:text-saffron transition-colors"
+            >
+              TS<span className="text-saffron">.</span>
+            </a>
+          )}
         </div>
 
-        {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-7">
-          {navLinks.map((item) => (
-            <a
-              key={item.label}
-              href={`#${item.id}`}
-              onClick={(e) => handleNavClick(item.id, e)}
-              className="text-xs font-mono tracking-wider text-content-secondary hover:text-cyan transition-colors cursor-pointer"
-            >
-              {item.label}
-            </a>
-          ))}
+        {isHome && (
+          <nav
+            className="hidden lg:flex items-center gap-[clamp(20px,2.8vw,34px)]"
+            aria-label="Primary navigation"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => handleNavClick(item.id, e)}
+                  className={`relative py-1 text-[12px] font-medium tracking-wide transition-colors ${
+                    isActive
+                      ? 'text-saffron'
+                      : 'text-lighttext-muted hover:text-lighttext'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className={`absolute left-0 right-0 -bottom-0.5 h-px bg-saffron origin-left transition-transform duration-200 ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </a>
+              );
+            })}
+          </nav>
+        )}
 
+        <div className="flex items-center gap-3">
           <a
             href={contactInfo.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-mono font-bold text-cyan hover:text-cyan-hover transition-colors pl-3 border-l border-line"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[3px] bg-saffron hover:bg-transparent hover:text-saffron border border-saffron text-obsidian text-xs font-semibold tracking-wide transition-all"
           >
-            <span>RESUME</span>
-            <ArrowUpRight size={12} />
+            <span>Resume</span>
+            <ArrowUpRight size={13} />
           </a>
 
-          <div className="flex items-center gap-3 pl-3 border-l border-line text-content-secondary">
-            <a
-              href={contactInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-content-primary transition-colors"
-              aria-label="GitHub Profile"
+          {isHome && (
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="lg:hidden p-2 rounded-[3px] border border-lighttext/15 text-lighttext-muted hover:text-lighttext cursor-pointer"
+              aria-label="Toggle navigation menu"
             >
-              <Github size={15} />
-            </a>
-            <a
-              href={contactInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-content-primary transition-colors"
-              aria-label="LinkedIn Profile"
-            >
-              <Linkedin size={15} />
-            </a>
-          </div>
-        </nav>
-
-        {/* Mobile Toggle */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-content-secondary hover:text-content-primary p-1.5 rounded-lg border border-line bg-surface cursor-pointer"
-          aria-label="Toggle Navigation Menu"
-        >
-          {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-        </button>
+              {mobileMenuOpen ? <X size={17} /> : <Menu size={17} />}
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-surface-deep/98 backdrop-blur-2xl border-b border-line px-6 py-5 space-y-3 font-mono text-xs shadow-2xl animate-in fade-in duration-200">
-          {navLinks.map((item) => (
+      {isHome && mobileMenuOpen && (
+        <nav className="lg:hidden border-t border-lighttext/10 bg-obsidian-raised px-6 py-4 space-y-1 shadow-xl">
+          {NAV_ITEMS.map((item) => (
             <a
-              key={item.label}
+              key={item.id}
               href={`#${item.id}`}
               onClick={(e) => handleNavClick(item.id, e)}
-              className="block text-content-secondary hover:text-cyan py-2 transition-colors cursor-pointer border-b border-line/40"
+              className="block py-2.5 text-sm font-medium text-lighttext-muted hover:text-saffron transition-colors border-b border-lighttext/10 last:border-b-0"
             >
               {item.label}
             </a>
           ))}
-
-          <div className="pt-3 flex items-center justify-between">
-            <a
-              href={contactInfo.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-cyan font-bold text-sm"
-            >
-              <span>RESUME PDF</span>
-              <ArrowUpRight size={14} />
-            </a>
-
-            <div className="flex items-center gap-4 text-content-secondary">
-              <a href={contactInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <Github size={18} />
-              </a>
-              <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <Linkedin size={18} />
-              </a>
-            </div>
-          </div>
-        </div>
+        </nav>
       )}
     </header>
   );

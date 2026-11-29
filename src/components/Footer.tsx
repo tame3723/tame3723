@@ -1,51 +1,45 @@
 import React from 'react';
+import { ArrowUp } from 'lucide-react';
 import { contactInfo } from '../data/skills';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-line py-8 font-mono text-xs text-content-muted">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-content-primary">TANISHK SHARMA</span>
-          <span>·</span>
-          <span>DATA SCIENCE · SOFTWARE · SYSTEMS</span>
-        </div>
-
-        <div className="flex items-center gap-4 text-content-secondary">
+    <footer className="bg-obsidian-deep border-t border-lighttext/10 py-6 text-xs text-lighttext-faint font-mono">
+      <div className="max-w-[1180px] mx-auto px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span>© 2026 TANISHK SHARMA · DEHRADUN, INDIA</span>
+        <div className="flex items-center gap-5 text-lighttext-muted">
           <a
             href={contactInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-content-primary transition-colors"
+            className="hover:text-lighttext transition-colors"
           >
-            GITHUB
+            GitHub
           </a>
           <a
             href={contactInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-content-primary transition-colors"
+            className="hover:text-lighttext transition-colors"
           >
-            LINKEDIN
-          </a>
-          <a
-            href={`mailto:${contactInfo.email}`}
-            className="hover:text-content-primary transition-colors"
-          >
-            EMAIL
+            LinkedIn
           </a>
           <a
             href={contactInfo.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-cyan hover:underline"
+            className="text-saffron hover:underline"
           >
-            RESUME ↗
+            Resume ↗
           </a>
-        </div>
-
-        <div className="text-content-faint text-[11px]">
-          © 2026 TANISHK SHARMA
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center gap-1 hover:text-saffron transition-colors cursor-pointer uppercase text-[11px]"
+          >
+            <span>Top</span>
+            <ArrowUp size={11} />
+          </button>
         </div>
       </div>
     </footer>

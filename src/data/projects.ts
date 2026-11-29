@@ -102,5 +102,30 @@ export const projectsData: IProject[] = [
     ],
     lessonsLearned: "Strengthened my understanding of discrete mathematics, graph traversal algorithms, adjacency representation, and interactive SVG/D3 rendering in React.",
     futureImprovements: "Add greedy DSatur algorithm and export capability for network routing frequency assignment simulations."
+  },
+  {
+    id: "nexuschat",
+    name: "NexusChat · Multi-Room Java Chat System",
+    category: "Distributed Systems · Java Sockets & MySQL",
+    shortDescription: "A multi-user real-time desktop chat application co-built with Java 17, Swing, TCP Object Streams, and MySQL—supporting concurrent rooms, private /msg DMs, dynamic room creation (/create), hashed login, and persistent history.",
+    tags: ["Java 17", "Java Swing", "TCP Sockets", "MySQL 8.0", "JDBC", "Multi-Threading", "Hashed Auth"],
+    githubUrl: "https://github.com/dev-tanishq12/NexusChat-Distributed-Chat-System",
+    featured: false,
+    problem: "Conventional messaging tools depend on external cloud servers and limit local customization for classrooms or closed groups. Building a self-hosted real-time chat system requires safely multiplexing concurrent TCP client threads, routing room vs private messages accurately, and persisting history in a relational database.",
+    motivation: "Built as a 4-member UPES Object-Oriented Programming (CSEG1044) team project alongside Tanishq Arya, Aarav Narang, and Ajeet Chhabra (supervised by Prof. Riya Sharma) to unify multi-threaded socket networking, custom Swing UI rendering, and normalized MySQL persistence.",
+    solution: "Structured across four core modules: a Login Module handling MySQL-backed authentication with PasswordUtils hashing; a custom borderless Java Swing GUI (JSplitPane, StyledDocument JTextPane, deterministic user bubble colors, 4×5 emoji picker); a multi-threaded Server spawning per-client ClientHandler threads with ConcurrentHashMap.newKeySet() room synchronization; and a JDBC DatabaseManager persisting users, chat_rooms, private_chats, room_members, and indexed messages.",
+    challenges: [
+      "Synchronizing multi-room broadcasts across concurrent ClientHandler threads via thread-safe ConcurrentHashMap sets without message interleaving or dropped updates.",
+      "Handling clean client disconnect detection so online room rosters update immediately without destabilizing active server threads.",
+      "Designing indexed MySQL 8.0 tables for mixed room broadcasts, /msg direct messages, and system events over JDBC."
+    ],
+    results: [
+      { metricName: "Modular Architecture", metricValue: "4 Core Modules" },
+      { metricName: "Database Design", metricValue: "5 Indexed MySQL Tables" },
+      { metricName: "Transport Protocol", metricValue: "TCP Sockets + ObjectStream" },
+      { metricName: "Academic Course", metricValue: "UPES CSEG1044 (May 2026)" }
+    ],
+    lessonsLearned: "Strengthened practical mastery of multi-threaded Java socket programming, synchronized server state, JDBC persistence, and Git feature-branch collaboration across a 4-engineer team.",
+    futureImprovements: "Add TLS socket encryption for end-to-end transport security, chunked binary file transfers, and read-receipt synchronization across rooms."
   }
 ];

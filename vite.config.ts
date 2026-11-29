@@ -8,15 +8,14 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     minify: 'esbuild',
-    chunkSizeWarningLimit: 600,
+    chunkSizeWarningLimit: 500,
     rollupOptions: {
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom', 'framer-motion'],
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
           lenis: ['lenis'],
-        }
-      }
-    }
-  }
+        },
+      },
+    },
+  },
 });

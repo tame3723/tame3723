@@ -7,38 +7,38 @@ export default {
   theme: {
     extend: {
       colors: {
-        surface: {
-          deep: '#08080A',
-          DEFAULT: '#111114',
-          elevated: '#1A1A1F',
+        obsidian: {
+          DEFAULT: '#141210',
+          deep: '#0E0C0B',
+          raised: '#1D1A17',
         },
-        line: {
-          DEFAULT: '#1E1E24',
-          hover: '#2A2A32',
-          strong: '#3A3A44',
+        sheet: {
+          DEFAULT: '#F2EDE4',
+          card: 'rgba(255, 255, 255, 0.72)',
+          muted: '#E6DFD3',
         },
-        content: {
-          primary: '#EDEDEF',
-          secondary: '#8A8A96',
-          muted: '#55555F',
-          faint: '#3A3A42',
+        saffron: {
+          DEFAULT: '#E89238',
+          bright: '#F2A649',
+          deep: '#C45D16',
+          tint: 'rgba(232, 146, 56, 0.12)',
+          border: 'rgba(232, 146, 56, 0.38)',
         },
-        cyan: {
-          DEFAULT: '#06B6D4',
-          dim: 'rgba(6, 182, 212, 0.12)',
-          glow: 'rgba(6, 182, 212, 0.25)',
+        lighttext: {
+          DEFAULT: '#F5F2EB',
+          muted: '#A8A29A',
+          faint: '#757068',
+        },
+        darkink: {
+          DEFAULT: '#191613',
+          muted: '#57524B',
+          faint: '#787269',
         },
       },
       fontFamily: {
-        'inter-tight': ['"Inter Tight"', 'sans-serif'],
-        inter: ['Inter', 'sans-serif'],
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'Menlo', 'monospace'],
-      },
-      fontSize: {
-        'display': 'clamp(3.5rem, 8vw, 8rem)',
-        'heading': 'clamp(2rem, 4vw, 3.5rem)',
-        'subheading': 'clamp(1.25rem, 2.5vw, 1.75rem)',
+        display: ['"Space Grotesk"', 'Inter', '-apple-system', 'sans-serif'],
+        sans: ['"DM Sans"', 'Inter', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'Menlo', 'monospace'],
       },
       animation: {
         'pulse-slow': 'pulse 3s ease-in-out infinite',
@@ -46,4 +46,4 @@ export default {
     },
   },
   plugins: [],
-}
+};

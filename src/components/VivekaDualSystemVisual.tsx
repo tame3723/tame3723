@@ -139,27 +139,27 @@ export const VivekaDualSystemVisual: React.FC = () => {
   };
 
   return (
-    <div className="bg-surface-elevated/70 border border-line rounded-xl overflow-hidden font-mono text-xs select-none shadow-xl transition-all">
+    <div className="bg-obsidian-raised border border-lighttext/15 rounded-xl overflow-hidden font-mono text-xs select-none shadow-xl transition-all">
       {/* Top Banner: Dual Architecture Subsystem Switcher */}
-      <div className="bg-surface-deep/90 border-b border-line p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-obsidian border-b border-lighttext/15 p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-cyan animate-pulse" />
-          <span className="text-content-primary font-bold tracking-wider uppercase text-xs sm:text-sm">
+          <span className="w-2.5 h-2.5 rounded-full bg-saffron animate-pulse" />
+          <span className="text-lighttext font-bold tracking-wider uppercase text-xs sm:text-sm">
             VIVEKA SYSTEM INTERACTIVE ENGINE
           </span>
-          <span className="px-2 py-0.5 rounded bg-cyan/10 border border-cyan/30 text-cyan text-[10px] font-semibold hidden md:inline">
+          <span className="px-2 py-0.5 rounded bg-saffron/15 border border-saffron/30 text-saffron text-[10px] font-semibold hidden md:inline">
             LIVE DUAL FRONTEND
           </span>
         </div>
 
         {/* System Tabs Switcher */}
-        <div className="flex items-center gap-1.5 bg-surface p-1 rounded-lg border border-line">
+        <div className="flex items-center gap-1.5 bg-obsidian-raised p-1 rounded-lg border border-lighttext/15">
           <button
             onClick={() => setActiveSystem('kisan')}
             className={`px-3 py-1.5 rounded text-[11px] font-bold tracking-wide transition-all flex items-center gap-1.5 cursor-pointer ${
               activeSystem === 'kisan'
-                ? 'bg-cyan text-surface-deep shadow-md'
-                : 'text-content-secondary hover:text-content-primary'
+                ? 'bg-saffron text-obsidian shadow-md'
+                : 'text-lighttext-muted hover:text-lighttext'
             }`}
           >
             <Wheat size={13} />
@@ -170,8 +170,8 @@ export const VivekaDualSystemVisual: React.FC = () => {
             onClick={() => setActiveSystem('shodh')}
             className={`px-3 py-1.5 rounded text-[11px] font-bold tracking-wide transition-all flex items-center gap-1.5 cursor-pointer ${
               activeSystem === 'shodh'
-                ? 'bg-cyan text-surface-deep shadow-md'
-                : 'text-content-secondary hover:text-content-primary'
+                ? 'bg-saffron text-obsidian shadow-md'
+                : 'text-lighttext-muted hover:text-lighttext'
             }`}
           >
             <BookOpen size={13} />
@@ -188,23 +188,23 @@ export const VivekaDualSystemVisual: React.FC = () => {
              ══════════════════════════════════════════════ */
           <div className="space-y-6">
             {/* Context & Description Bar */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-line text-content-secondary">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-lighttext/15 text-lighttext-muted">
               <div className="space-y-1">
-                <div className="text-cyan font-bold text-[11px] flex items-center gap-2">
-                  <Radio size={14} className="animate-pulse text-cyan" />
+                <div className="text-saffron font-bold text-[11px] flex items-center gap-2">
+                  <Radio size={14} className="animate-pulse text-saffron" />
                   <span>OFFLINE-READY PWA · HIMALAYAN DIALECT SPEECH ENGINE & DEM ELEVATION</span>
                 </div>
-                <p className="font-sans text-xs text-content-secondary max-w-2xl leading-relaxed">
+                <p className="font-sans text-xs text-lighttext-muted max-w-2xl leading-relaxed">
                   Tailored for terraced fields with Web Speech audio intake, automatic Pahari LID classification (Garhwali, Kumaoni, Hindi), G2P phonetic error recovery, and 1-tap PWA offline service worker caching.
                 </p>
               </div>
 
               <div className="flex items-center gap-2 self-start md:self-auto shrink-0 font-mono text-[10px]">
-                <span className="px-2.5 py-1 rounded bg-surface border border-line text-emerald-400 font-bold flex items-center gap-1">
+                <span className="px-2.5 py-1 rounded bg-obsidian-raised border border-lighttext/15 text-saffron font-bold flex items-center gap-1">
                   <CheckCircle2 size={11} />
                   <span>PWA CACHE: ACTIVE</span>
                 </span>
-                <span className="px-2.5 py-1 rounded bg-surface border border-line text-cyan font-bold flex items-center gap-1">
+                <span className="px-2.5 py-1 rounded bg-obsidian-raised border border-lighttext/15 text-saffron font-bold flex items-center gap-1">
                   <Compass size={11} />
                   <span>GPS ELEVATION LINKED</span>
                 </span>
@@ -213,9 +213,9 @@ export const VivekaDualSystemVisual: React.FC = () => {
 
             {/* Spoken Query Selector Chips */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-[11px] text-content-muted">
+              <div className="flex items-center justify-between text-[11px] text-lighttext-muted">
                 <span>SELECT DIALECT SPEECH OBSERVATION TO SIMULATE:</span>
-                <span className="text-cyan">Click any phrase to simulate voice intake</span>
+                <span className="text-saffron">Click any phrase to simulate voice intake</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
@@ -227,21 +227,21 @@ export const VivekaDualSystemVisual: React.FC = () => {
                       onClick={() => handleSimulateVoice(idx)}
                       className={`p-3 rounded-lg border text-left transition-all relative cursor-pointer group ${
                         isSelected
-                          ? 'bg-surface border-cyan shadow-sm text-content-primary'
-                          : 'bg-surface/50 border-line text-content-secondary hover:border-line-hover hover:text-content-primary'
+                          ? 'bg-obsidian-raised border-saffron shadow-sm text-lighttext'
+                          : 'bg-obsidian/70 border-lighttext/15 text-lighttext-muted hover:border-lighttext/15-hover hover:text-lighttext'
                       }`}
                     >
                       {isSelected && (
-                        <div className="absolute top-0 left-0 right-0 h-0.5 bg-cyan" />
+                        <div className="absolute top-0 left-0 right-0 h-0.5 bg-saffron" />
                       )}
-                      <div className="flex items-center justify-between text-[10px] text-content-muted mb-1.5">
-                        <span className="font-bold text-cyan">{q.dialect} ({q.dialectCode})</span>
-                        <Mic size={12} className={isSelected && isSimulatingVoice ? 'text-cyan animate-bounce' : 'text-content-muted group-hover:text-cyan'} />
+                      <div className="flex items-center justify-between text-[10px] text-lighttext-muted mb-1.5">
+                        <span className="font-bold text-saffron">{q.dialect} ({q.dialectCode})</span>
+                        <Mic size={12} className={isSelected && isSimulatingVoice ? 'text-saffron animate-bounce' : 'text-lighttext-muted group-hover:text-saffron'} />
                       </div>
-                      <div className="font-sans font-medium text-xs text-content-primary line-clamp-1">
+                      <div className="font-sans font-medium text-xs text-lighttext line-clamp-1">
                         "{q.rawDevanagari}"
                       </div>
-                      <div className="text-[10px] text-content-muted truncate mt-1">
+                      <div className="text-[10px] text-lighttext-muted truncate mt-1">
                         {q.zone}
                       </div>
                     </button>
@@ -253,115 +253,115 @@ export const VivekaDualSystemVisual: React.FC = () => {
             {/* Real-time Voice Processing & Telemetry Pipeline */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               {/* Left Column: Voice Normalization & LID Classifier */}
-              <div className="lg:col-span-6 bg-surface/90 border border-line rounded-lg p-4 space-y-4">
-                <div className="flex items-center justify-between border-b border-line pb-2.5 text-[11px]">
-                  <span className="font-bold text-content-primary flex items-center gap-1.5">
-                    <Mic size={13} className="text-cyan" />
+              <div className="lg:col-span-6 bg-obsidian-raised border border-lighttext/15 rounded-lg p-4 space-y-4">
+                <div className="flex items-center justify-between border-b border-lighttext/15 pb-2.5 text-[11px]">
+                  <span className="font-bold text-lighttext flex items-center gap-1.5">
+                    <Mic size={13} className="text-saffron" />
                     <span>SPEECH-TO-TEXT & DIALECT ADAPTER (G2P)</span>
                   </span>
-                  <span className="text-[10px] text-cyan bg-cyan/10 px-2 py-0.5 rounded">
+                  <span className="text-[10px] text-saffron bg-saffron/15 px-2 py-0.5 rounded">
                     LID: {query.dialectCode}
                   </span>
                 </div>
 
                 {/* Animated Waveform Simulation */}
-                <div className="p-3 bg-surface-deep rounded border border-line/60 flex items-center justify-between gap-2">
+                <div className="p-3 bg-obsidian-deep rounded border border-lighttext/15/60 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 h-6">
                     {[40, 75, 95, 60, 85, 30, 90, 65, 45, 80, 50, 70].map((h, i) => (
                       <div
                         key={i}
                         className={`w-1 rounded-full transition-all duration-200 ${
-                          isSimulatingVoice ? 'bg-cyan animate-pulse' : 'bg-line-hover'
+                          isSimulatingVoice ? 'bg-saffron animate-pulse' : 'bg-line-hover'
                         }`}
                         style={{ height: `${isSimulatingVoice ? Math.min(100, h * 1.2) : h * 0.4}%` }}
                       />
                     ))}
                   </div>
-                  <div className="text-[10px] text-content-muted font-sans text-right">
+                  <div className="text-[10px] text-lighttext-muted font-sans text-right">
                     {isSimulatingVoice ? 'Transcribing regional audio...' : 'Web Speech stream captured & normalized'}
                   </div>
                 </div>
 
                 <div className="space-y-2 text-[11px]">
                   <div>
-                    <span className="text-content-muted text-[10px] uppercase block">Raw Spoken Input:</span>
-                    <span className="text-content-primary font-sans font-medium text-xs">"{query.rawDevanagari}"</span>
-                    <span className="text-[10px] text-content-muted block italic">Phonetic: {query.englishPhonetic}</span>
+                    <span className="text-lighttext-muted text-[10px] uppercase block">Raw Spoken Input:</span>
+                    <span className="text-lighttext font-sans font-medium text-xs">"{query.rawDevanagari}"</span>
+                    <span className="text-[10px] text-lighttext-muted block italic">Phonetic: {query.englishPhonetic}</span>
                   </div>
 
-                  <div className="pt-2 border-t border-line/60">
-                    <span className="text-content-muted text-[10px] uppercase block">Normalized Query (dialect_adapter.py):</span>
-                    <span className="text-cyan font-sans font-medium text-xs">"{query.normalizedQuery}"</span>
+                  <div className="pt-2 border-t border-lighttext/15/60">
+                    <span className="text-lighttext-muted text-[10px] uppercase block">Normalized Query (dialect_adapter.py):</span>
+                    <span className="text-saffron font-sans font-medium text-xs">"{query.normalizedQuery}"</span>
                   </div>
                 </div>
 
                 {/* DEM Elevation & Live Open-Meteo Weather Strip */}
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-line/60 text-[10px]">
-                  <div className="p-2.5 bg-surface-deep rounded border border-line/60 space-y-1">
-                    <div className="text-content-muted uppercase flex items-center gap-1">
-                      <Compass size={11} className="text-cyan" />
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-lighttext/15/60 text-[10px]">
+                  <div className="p-2.5 bg-obsidian-deep rounded border border-lighttext/15/60 space-y-1">
+                    <div className="text-lighttext-muted uppercase flex items-center gap-1">
+                      <Compass size={11} className="text-saffron" />
                       <span>DEM Elevation</span>
                     </div>
-                    <div className="font-bold text-content-primary text-xs">{query.elevation}</div>
-                    <div className="text-content-muted truncate">{query.zone}</div>
+                    <div className="font-bold text-lighttext text-xs">{query.elevation}</div>
+                    <div className="text-lighttext-muted truncate">{query.zone}</div>
                   </div>
 
-                  <div className="p-2.5 bg-surface-deep rounded border border-line/60 space-y-1">
-                    <div className="text-content-muted uppercase flex items-center gap-1">
-                      <CloudRain size={11} className="text-cyan" />
+                  <div className="p-2.5 bg-obsidian-deep rounded border border-lighttext/15/60 space-y-1">
+                    <div className="text-lighttext-muted uppercase flex items-center gap-1">
+                      <CloudRain size={11} className="text-saffron" />
                       <span>Open-Meteo 72h</span>
                     </div>
-                    <div className="font-bold text-content-primary text-xs">{query.weather.split('·')[0]}</div>
-                    <div className="text-content-muted truncate">{query.weather.split('·')[1]}</div>
+                    <div className="font-bold text-lighttext text-xs">{query.weather.split('·')[0]}</div>
+                    <div className="text-lighttext-muted truncate">{query.weather.split('·')[1]}</div>
                   </div>
                 </div>
               </div>
 
               {/* Right Column: Option B Direct Plain-Language Answer Card */}
-              <div className="lg:col-span-6 bg-surface/90 border border-line rounded-lg p-4 space-y-4 flex flex-col justify-between">
+              <div className="lg:col-span-6 bg-obsidian-raised border border-lighttext/15 rounded-lg p-4 space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-line pb-2.5 text-[11px]">
-                    <span className="font-bold text-content-primary flex items-center gap-1.5">
-                      <CheckCircle2 size={13} className="text-emerald-400" />
+                  <div className="flex items-center justify-between border-b border-lighttext/15 pb-2.5 text-[11px]">
+                    <span className="font-bold text-lighttext flex items-center gap-1.5">
+                      <CheckCircle2 size={13} className="text-saffron" />
                       <span>OPTION B DIRECT ANSWER (PLAIN LANGUAGE FIRST)</span>
                     </span>
-                    <span className="text-[10px] text-emerald-400 bg-emerald-950/40 border border-emerald-900/50 px-2 py-0.5 rounded">
+                    <span className="text-[10px] text-saffron bg-saffron/15 border border-saffron/30 px-2 py-0.5 rounded">
                       GROUNDED ADVISORY
                     </span>
                   </div>
 
                   {/* Recommendation Body */}
-                  <div className="p-4 bg-surface-deep rounded-lg border border-line/80 space-y-2">
-                    <div className="text-[10px] text-cyan font-bold uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="p-4 bg-obsidian-deep rounded-lg border border-lighttext/15/80 space-y-2">
+                    <div className="text-[10px] text-saffron font-bold uppercase tracking-wider flex items-center gap-1.5">
                       <Wheat size={12} />
                       <span>Field Recommendation ({query.domain} Domain)</span>
                     </div>
-                    <p className="font-sans text-xs sm:text-sm text-content-primary leading-relaxed">
+                    <p className="font-sans text-xs sm:text-sm text-lighttext leading-relaxed">
                       {query.directAnswer}
                     </p>
                   </div>
 
                   {/* Source Provenance Link */}
-                  <div className="p-3 bg-surface-elevated rounded border border-line text-[11px] space-y-1 font-mono">
-                    <span className="text-content-muted text-[10px] uppercase block">Grounded Evidence Source:</span>
-                    <div className="text-content-secondary font-medium flex items-center gap-1.5">
-                      <FileText size={12} className="text-cyan shrink-0" />
+                  <div className="p-3 bg-obsidian-deep rounded border border-lighttext/15 text-[11px] space-y-1 font-mono">
+                    <span className="text-lighttext-muted text-[10px] uppercase block">Grounded Evidence Source:</span>
+                    <div className="text-lighttext-muted font-medium flex items-center gap-1.5">
+                      <FileText size={12} className="text-saffron shrink-0" />
                       <span className="truncate">{query.sourceCitation}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Footer Controls & Accessibility Badges */}
-                <div className="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-2 text-[10px] text-content-muted">
+                <div className="pt-3 border-t border-lighttext/15 flex flex-wrap items-center justify-between gap-2 text-[10px] text-lighttext-muted">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 bg-surface border border-line rounded text-content-secondary">
+                    <span className="px-2 py-0.5 bg-obsidian-raised border border-lighttext/15 rounded text-lighttext-muted">
                       Aa+ High-Contrast
                     </span>
-                    <span className="px-2 py-0.5 bg-surface border border-line rounded text-content-secondary">
+                    <span className="px-2 py-0.5 bg-obsidian-raised border border-lighttext/15 rounded text-lighttext-muted">
                       Speech: 0.85x Pace
                     </span>
                   </div>
-                  <span className="text-cyan font-semibold">
+                  <span className="text-saffron font-semibold">
                     human_review_required: true
                   </span>
                 </div>
@@ -374,23 +374,23 @@ export const VivekaDualSystemVisual: React.FC = () => {
              ══════════════════════════════════════════════ */
           <div className="space-y-6">
             {/* Context & Description Bar */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-line text-content-secondary">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-lighttext/15 text-lighttext-muted">
               <div className="space-y-1">
-                <div className="text-cyan font-bold text-[11px] flex items-center gap-2">
-                  <Layers size={14} className="text-cyan" />
+                <div className="text-saffron font-bold text-[11px] flex items-center gap-2">
+                  <Layers size={14} className="text-saffron" />
                   <span>4-QUADRANT EPISTEMIC EVIDENCE RETRIEVAL · CLOUD SUPABASE POSTGRESQL</span>
                 </div>
-                <p className="font-sans text-xs text-content-secondary max-w-2xl leading-relaxed">
+                <p className="font-sans text-xs text-lighttext-muted max-w-2xl leading-relaxed">
                   Every query is mapped across 4 evidence quadrants—Supporting, Conflicting, Contextual, and Unknowns—backed by 21 scientific sources and evaluated by Panchayat field custodians.
                 </p>
               </div>
 
               <div className="flex items-center gap-2 self-start md:self-auto shrink-0 font-mono text-[10px]">
-                <span className="px-2.5 py-1 rounded bg-surface border border-line text-cyan font-bold flex items-center gap-1">
+                <span className="px-2.5 py-1 rounded bg-obsidian-raised border border-lighttext/15 text-saffron font-bold flex items-center gap-1">
                   <Server size={11} />
                   <span>SUPABASE POSTGRESQL</span>
                 </span>
-                <span className="px-2.5 py-1 rounded bg-surface border border-line text-emerald-400 font-bold flex items-center gap-1">
+                <span className="px-2.5 py-1 rounded bg-obsidian-raised border border-lighttext/15 text-saffron font-bold flex items-center gap-1">
                   <ShieldCheck size={11} />
                   <span>FPIC COMPLIANCE: 94.8%</span>
                 </span>
@@ -399,18 +399,18 @@ export const VivekaDualSystemVisual: React.FC = () => {
 
             {/* 4-Quadrant Epistemic Evidence Sorter Board */}
             <div className="space-y-3">
-              <div className="flex items-center justify-between text-[11px] text-content-muted">
-                <span>EPISTEMIC EVIDENCE SORTING FOR: <strong className="text-content-primary">"{query.rawDevanagari}"</strong></span>
-                <span className="text-cyan">Click quadrant to inspect findings</span>
+              <div className="flex items-center justify-between text-[11px] text-lighttext-muted">
+                <span>EPISTEMIC EVIDENCE SORTING FOR: <strong className="text-lighttext">"{query.rawDevanagari}"</strong></span>
+                <span className="text-saffron">Click quadrant to inspect findings</span>
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                 {(
                   [
-                    { id: 'supporting', label: 'SUPPORTING EVIDENCE', icon: <CheckCircle2 size={13} className="text-emerald-400" />, border: 'border-emerald-500/40', count: '14 Studies' },
-                    { id: 'conflicting', label: 'CONFLICTING EVIDENCE', icon: <AlertTriangle size={13} className="text-amber-400" />, border: 'border-amber-500/40', count: '3 Trade-offs' },
-                    { id: 'contextual', label: 'CONTEXTUAL CLIMATE', icon: <CloudRain size={13} className="text-cyan" />, border: 'border-cyan/40', count: 'Live IMD Feeds' },
-                    { id: 'unknowns', label: 'UNKNOWNS & LIMITS', icon: <Sliders size={13} className="text-purple-400" />, border: 'border-purple-500/40', count: 'Strict Boundaries' },
+                    { id: 'supporting', label: 'SUPPORTING EVIDENCE', icon: <CheckCircle2 size={13} className="text-saffron" />, border: 'border-saffron-300', count: '14 Studies' },
+                    { id: 'conflicting', label: 'CONFLICTING EVIDENCE', icon: <AlertTriangle size={13} className="text-saffron-600" />, border: 'border-saffron-500/40', count: '3 Trade-offs' },
+                    { id: 'contextual', label: 'CONTEXTUAL CLIMATE', icon: <CloudRain size={13} className="text-saffron" />, border: 'border-saffron-300', count: 'Live IMD Feeds' },
+                    { id: 'unknowns', label: 'UNKNOWNS & LIMITS', icon: <Sliders size={13} className="text-saffron" />, border: 'border-purple-300', count: 'Strict Boundaries' },
                   ] as const
                 ).map((quad) => {
                   const isActive = activeQuadrant === quad.id;
@@ -420,16 +420,16 @@ export const VivekaDualSystemVisual: React.FC = () => {
                       onClick={() => setActiveQuadrant(quad.id)}
                       className={`p-3 rounded-lg border text-left transition-all relative cursor-pointer ${
                         isActive
-                          ? `bg-surface ${quad.border} text-content-primary shadow-sm`
-                          : 'bg-surface/50 border-line text-content-secondary hover:border-line-hover'
+                          ? `bg-obsidian-raised ${quad.border} text-lighttext shadow-sm`
+                          : 'bg-obsidian/70 border-lighttext/15 text-lighttext-muted hover:border-lighttext/15-hover'
                       }`}
                     >
                       {isActive && (
-                        <div className="absolute top-0 left-0 right-0 h-0.5 bg-cyan" />
+                        <div className="absolute top-0 left-0 right-0 h-0.5 bg-saffron" />
                       )}
                       <div className="flex items-center justify-between mb-1.5">
                         {quad.icon}
-                        <span className="text-[9px] text-content-muted">{quad.count}</span>
+                        <span className="text-[9px] text-lighttext-muted">{quad.count}</span>
                       </div>
                       <div className="text-[10px] font-bold tracking-tight uppercase truncate">
                         {quad.label}
@@ -440,20 +440,20 @@ export const VivekaDualSystemVisual: React.FC = () => {
               </div>
 
               {/* Quadrant Detail Panel */}
-              <div className="p-4 bg-surface rounded-lg border border-line space-y-2">
-                <div className="text-[10px] text-cyan font-bold uppercase flex items-center justify-between">
+              <div className="p-4 bg-obsidian-raised rounded-lg border border-lighttext/15 space-y-2">
+                <div className="text-[10px] text-saffron font-bold uppercase flex items-center justify-between">
                   <span>Active Epistemic Quadrant: {activeQuadrant.toUpperCase()}</span>
-                  <span className="text-content-muted font-normal text-[10px]">Ranked SQL Keyword Retrieval (&lt; 45ms)</span>
+                  <span className="text-lighttext-muted font-normal text-[10px]">Ranked SQL Keyword Retrieval (&lt; 45ms)</span>
                 </div>
-                <p className="font-sans text-xs sm:text-sm text-content-primary leading-relaxed">
+                <p className="font-sans text-xs sm:text-sm text-lighttext leading-relaxed">
                   {query.quadrantEvidence[activeQuadrant]}
                 </p>
               </div>
             </div>
 
             {/* 5-Stage System Flow Visualizer */}
-            <div className="space-y-2 pt-2 border-t border-line">
-              <div className="text-[11px] text-content-muted uppercase">
+            <div className="space-y-2 pt-2 border-t border-lighttext/15">
+              <div className="text-[11px] text-lighttext-muted uppercase">
                 5-STAGE DECISION INTELLIGENCE ARCHITECTURE PIPELINE
               </div>
 
@@ -465,35 +465,35 @@ export const VivekaDualSystemVisual: React.FC = () => {
                   { step: '04', name: 'STRICT PROMPT', desc: 'No Hallucinations · Zero Outside Inventions' },
                   { step: '05', name: 'MULTI-LLM ARBITER', desc: 'Groq LLaMA -> Gemini -> OpenRouter Failover' },
                 ].map((st, i) => (
-                  <div key={st.step} className="p-3 bg-surface rounded border border-line space-y-1">
-                    <div className="flex items-center justify-between text-[10px] text-cyan font-bold">
+                  <div key={st.step} className="p-3 bg-obsidian-raised rounded border border-lighttext/15 space-y-1">
+                    <div className="flex items-center justify-between text-[10px] text-saffron font-bold">
                       <span>STAGE {st.step}</span>
-                      {i < 4 && <ChevronRight size={11} className="text-content-faint hidden md:inline" />}
+                      {i < 4 && <ChevronRight size={11} className="text-lighttext-faint hidden md:inline" />}
                     </div>
-                    <div className="font-bold text-content-primary text-xs truncate">{st.name}</div>
-                    <div className="text-[9px] text-content-muted leading-tight">{st.desc}</div>
+                    <div className="font-bold text-lighttext text-xs truncate">{st.name}</div>
+                    <div className="text-[9px] text-lighttext-muted leading-tight">{st.desc}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Live KPI Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-line font-mono text-[10px]">
-              <div className="p-3 bg-surface-deep rounded border border-line space-y-0.5">
-                <div className="text-content-muted uppercase">Curated Records</div>
-                <div className="text-sm font-bold text-content-primary">58 Verified</div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-lighttext/15 font-mono text-[10px]">
+              <div className="p-3 bg-obsidian-deep rounded border border-lighttext/15 space-y-0.5">
+                <div className="text-lighttext-muted uppercase">Curated Records</div>
+                <div className="text-sm font-bold text-lighttext">58 Verified</div>
               </div>
-              <div className="p-3 bg-surface-deep rounded border border-line space-y-0.5">
-                <div className="text-content-muted uppercase">Peer-Reviewed Papers</div>
-                <div className="text-sm font-bold text-content-primary">21 Sources</div>
+              <div className="p-3 bg-obsidian-deep rounded border border-lighttext/15 space-y-0.5">
+                <div className="text-lighttext-muted uppercase">Peer-Reviewed Papers</div>
+                <div className="text-sm font-bold text-lighttext">21 Sources</div>
               </div>
-              <div className="p-3 bg-surface-deep rounded border border-line space-y-0.5">
-                <div className="text-content-muted uppercase">Verification Rate</div>
-                <div className="text-sm font-bold text-emerald-400">81.1% Corroborated</div>
+              <div className="p-3 bg-obsidian-deep rounded border border-lighttext/15 space-y-0.5">
+                <div className="text-lighttext-muted uppercase">Verification Rate</div>
+                <div className="text-sm font-bold text-saffron">81.1% Corroborated</div>
               </div>
-              <div className="p-3 bg-surface-deep rounded border border-line space-y-0.5">
-                <div className="text-content-muted uppercase">Test Suite Coverage</div>
-                <div className="text-sm font-bold text-cyan">117 Tests Passing</div>
+              <div className="p-3 bg-obsidian-deep rounded border border-lighttext/15 space-y-0.5">
+                <div className="text-lighttext-muted uppercase">Test Suite Coverage</div>
+                <div className="text-sm font-bold text-saffron">117 Tests Passing</div>
               </div>
             </div>
           </div>
@@ -501,22 +501,22 @@ export const VivekaDualSystemVisual: React.FC = () => {
       </div>
 
       {/* Bottom Action Footer */}
-      <div className="bg-surface-deep/95 border-t border-line p-4 px-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3 text-xs text-content-secondary font-mono">
+      <div className="bg-obsidian border-t border-lighttext/15 p-4 px-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3 text-xs text-lighttext-muted font-mono">
           <span className="flex items-center gap-1.5">
-            <Server size={13} className="text-cyan" />
+            <Server size={13} className="text-saffron" />
             <span>Deployed at:</span>
             <a
               href="https://viveka-khaki.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-content-primary hover:text-cyan font-bold underline transition-colors"
+              className="text-lighttext hover:text-saffron font-bold underline transition-colors"
             >
               viveka-khaki.vercel.app
             </a>
           </span>
-          <span className="hidden sm:inline text-content-faint">|</span>
-          <span className="hidden sm:inline text-content-muted">Demonstrated at UPES AI4SDG Conference</span>
+          <span className="hidden sm:inline text-lighttext-faint">|</span>
+          <span className="hidden sm:inline text-lighttext-muted">Demonstrated at UPES AI4SDG Conference</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -524,7 +524,7 @@ export const VivekaDualSystemVisual: React.FC = () => {
             href="https://viveka-khaki.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-cyan hover:bg-cyan-hover text-surface-deep font-bold rounded text-xs transition-colors shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-saffron hover:bg-saffron-bright text-obsidian font-bold rounded text-xs transition-colors shadow-sm"
           >
             <span>LAUNCH LIVE SYSTEM</span>
             <ExternalLink size={12} />
@@ -534,7 +534,7 @@ export const VivekaDualSystemVisual: React.FC = () => {
             href="https://github.com/tame3723/viveka"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-surface hover:bg-surface-elevated text-content-primary border border-line rounded text-xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-obsidian-raised hover:bg-obsidian-deep text-lighttext border border-lighttext/15 rounded text-xs transition-colors"
           >
             <Github size={12} />
             <span>SOURCE REPO</span>
