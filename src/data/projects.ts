@@ -110,6 +110,7 @@ export const projectsData: IProject[] = [
     shortDescription: "A multi-user real-time desktop chat application co-built with Java 17, Swing, TCP Object Streams, and MySQL—supporting concurrent rooms, private /msg DMs, dynamic room creation (/create), hashed login, and persistent history.",
     tags: ["Java 17", "Java Swing", "TCP Sockets", "MySQL 8.0", "JDBC", "Multi-Threading", "Hashed Auth"],
     githubUrl: "https://github.com/dev-tanishq12/NexusChat-Distributed-Chat-System",
+    liveUrl: "https://nexus-chat-snowy-kappa.vercel.app/",
     featured: false,
     problem: "Conventional messaging tools depend on external cloud servers and limit local customization for classrooms or closed groups. Building a self-hosted real-time chat system requires safely multiplexing concurrent TCP client threads, routing room vs private messages accurately, and persisting history in a relational database.",
     motivation: "Built as a 4-member UPES Object-Oriented Programming (CSEG1044) team project alongside Tanishq Arya, Aarav Narang, and Ajeet Chhabra (supervised by Prof. Riya Sharma) to unify multi-threaded socket networking, custom Swing UI rendering, and normalized MySQL persistence.",
